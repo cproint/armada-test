@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name = "RestAPI Automation Test Suite">
+
+
+<listeners>
+		<listener class-name="com.amsarmada.restapi.qa.automation.extentreports.ExtentReportListnerNG" />
+		<listener class-name="com.amsarmada.restapi.qa.automation.retryanalyzer.RetryAnnotationTransformer" />
+	</listeners>
+
+
+
+   <test name = "RestAPI Automation Test Cases">
+   <!--
+      <groups>
+         <run>
+            <include name = "sanity" />
+            <exclude name = "regression"/>       
+         </run>
+      </groups>
+   -->
+      <classes>
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.AggregationResourceEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.AssetsEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.BalancingAuthoritiesEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.BillPeriodsEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.BillsEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.CalendarsEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.CarbonEmissionsEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.ConditionMonitorEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.DispatchEventsEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.DNP3OutstationEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.GatewaysEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.GatewayStatisticsEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.GridBreakdownEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.HostCustomerContractsEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.HostCustomersEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.IntervalEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.JournalEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.LoadServingEntitiesEndpoints" />        
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.LocationalMarginalPricesEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.LookupsEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.MonthlyPerformanceEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.NOCEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.OptimizationsEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.OrganizationsEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.PortifoliosEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.PropertiesEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.SchedulesEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.ServiceAccountEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.SoftwareversionsEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.SolarIntervalsEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.SublapsEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.SubstationsEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.TariffsEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.TelemetriesEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.UsersEndpoints" />
+          <class name = "com.amsarmada.restapi.qa.automation.testcases.WeatherEndpoints" />
+      </classes>
+   </test>
+ 
+  
+</suite>

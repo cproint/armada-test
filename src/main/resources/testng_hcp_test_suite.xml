@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name = "HCP Automation Test Suite">
+
+
+<listeners>
+		<listener class-name="com.amsarmada.qa.automation.extentreports.ExtentReportListnerNG" />
+		<listener class-name="com.amsarmada.qa.automation.retryanalyzer.RetryAnnotationTransformer" />
+	</listeners>
+
+
+   <test name = "HCP Automation Test Cases">
+      <classes>
+<!--     <class name = "com.amsarmada.qa.automation.hcp.tests.LoginPageTest" />	 
+         <class name = "com.amsarmada.qa.automation.hcp.tests.ForgotPasswordPageTest" /> -->
+         
+         
+          <class name = "com.amsarmada.qa.automation.hcp.tests.LoginPageTest" />
+          <class name = "com.amsarmada.qa.automation.hcp.tests.ForgotPasswordPageTest" />
+ <!--         <class name = "com.amsarmada.qa.automation.hcp.tests.HomePageTest" />
+          <class name = "com.amsarmada.qa.automation.hcp.tests.OverviewPageTest" />         
+          <class name = "com.amsarmada.qa.automation.hcp.tests.RealTimeBatteryChargePageTest" />
+          <class name = "com.amsarmada.qa.automation.hcp.tests.RealTimeCAISOCarbonIntensityPageTest" />
+          <class name = "com.amsarmada.qa.automation.hcp.tests.RealTimeMarketPricePageTest" />          
+          <class name = "com.amsarmada.qa.automation.hcp.tests.TrendsPageTest" />
+          <class name = "com.amsarmada.qa.automation.hcp.tests.EnergySupplyPageTest" />
+          <class name = "com.amsarmada.qa.automation.hcp.tests.ProfilePageTest" />
+          <class name = "com.amsarmada.qa.automation.hcp.tests.UserManagementPageTest" />          
+          <class name = "com.amsarmada.qa.automation.hcp.tests.AddUserPageTest" />
+          <class name = "com.amsarmada.qa.automation.hcp.tests.EditUserPageTest" />
+          <class name = "com.amsarmada.qa.automation.hcp.tests.AllSitesPageTest" />  
+          <class name = "com.amsarmada.qa.automation.hcp.tests.MapPageTest" />             
+          <class name = "com.amsarmada.qa.automation.hcp.tests.PortfolioTablePageTest" />             
+          <class name = "com.amsarmada.qa.automation.hcp.tests.LogoutPageTest" />    -->         
+                     
+      </classes>
+   </test>
+  
+</suite>

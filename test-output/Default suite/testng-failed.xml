@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite guice-stage="DEVELOPMENT" name="Failed suite [Default suite]">
+  <test thread-count="5" name="Default test(failed)">
+    <classes>
+      <class name="com.amsarmada.qa.automation.hcp.tests.AddUserPageTest">
+        <methods>
+          <include name="VerifyIfCloseAddUserWindowIconIsDisplayed"/>
+          <include name="VerifyIfCanAccessAllServiceAccountsCheckboxIsDisplayed"/>
+          <include name="tearDown"/>
+          <include name="VerifyIfAdminIsDisplayed"/>
+          <include name="VerifyIfPasswordTextBoxIsDisplayed"/>
+          <include name="VerifyIfEmailTextBoxIsDisplayed"/>
+          <include name="VerifyIfUserNameIsDisplayed"/>
+          <include name="VerifyIfUserNameTextBoxIsDisplayed"/>
+          <include name="VerifyIfCreateButtonIsDisplayed"/>
+          <include name="VerifyIfPasswordIsDisplayed"/>
+          <include name="VerifyIfCanAdministerUserCheckboxIsDisplayed"/>
+          <include name="VerifyIfEmailIsDisplayed"/>
+          <include name="setup"/>
+          <include name="VerifyIfSitesLabelIsDisplayed"/>
+          <include name="VerifyIfTitleIsDisplayed"/>
+        </methods>
+      </class> <!-- com.amsarmada.qa.automation.hcp.tests.AddUserPageTest -->
+    </classes>
+  </test> <!-- Default test(failed) -->
+</suite> <!-- Failed suite [Default suite] -->

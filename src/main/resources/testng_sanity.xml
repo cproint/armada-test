@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name = "HCP Automation Test Suite">
+
+   <test name = "HCP Automation Test Cases">
+      <classes>
+         <class name = "com.amsarmada.ui.automation.hcp.tests.LoginPageTest" />
+      </classes>
+   </test>
+  
+   <test name = "HomePage Test Cases">
+      <classes>
+         <class name = "com.amsarmada.ui.automation.hcp.tests.HomePageTest" />
+      </classes>
+   </test>
+  
+</suite>
