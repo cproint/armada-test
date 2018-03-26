@@ -79,9 +79,9 @@ public class TestBaseCucumberBDD extends AbstractTestNGCucumberTests {
     public TestBaseCucumberBDD() {
 		prop = new Properties();
 		try {
-			configFile = new FileInputStream (System.getProperty("user.dir") + "/src/test/resources/Config/config.properties");
+			FileInputStream configFile = new FileInputStream (System.getProperty("user.dir") + "/src/main/java/com/amsarmada/qa/automation/config/config.properties");
 			prop.load(configFile);
-			String log4jConfPath = System.getProperty("user.dir")+"/src/test/resources/Config/log4j.properties";
+			String log4jConfPath = System.getProperty("user.dir")+"/src/main/resources/log4j.properties";
 			PropertyConfigurator.configure(log4jConfPath);
 	
 		} catch (FileNotFoundException e) {

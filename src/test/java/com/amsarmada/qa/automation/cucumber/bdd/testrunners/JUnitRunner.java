@@ -1,0 +1,37 @@
+package com.amsarmada.qa.automation.cucumber.bdd.testrunners;
+
+import java.io.File;
+
+import org.junit.runner.RunWith;
+import org.testng.annotations.AfterClass;
+
+import com.cucumber.listener.Reporter;
+
+import cucumber.api.CucumberOptions;
+import cucumber.api.junit.Cucumber;
+
+@RunWith(Cucumber.class)
+@CucumberOptions(features = {"src/test/java/com/amsarmada/qa/automation/cucumber/bdd/features/"}, //specify Features folder where all feature files exist
+				glue={"com.amsarmada.qa.automation.cucumber.bdd.stepdefinitions"}, //specify package name where where all StepDefinition files exist
+				// plugin = {"pretty:STDOUT","html:test-output", "json:json_output/cucumber.json", "junit:junit_xml/cucumber.xml",
+				plugin = {"com.cucumber.listener.ExtentCucumberFormatter:extent-report/cucumber-extent_report.html"},
+				 monochrome = true, //display the console output in a proper readable format
+				 strict = true, //it will check if any step is not defined in step definition file
+				 dryRun = false //to check the mapping is proper between feature file and step def file
+				 //tags = {"~@SmokeTest" , "~@RegressionTest", "~@End2End"}	
+				)
+public class JUnitRunner
+{
+	 @AfterClass
+	    public static void reportSetup() 
+	 	{
+	        Reporter.loadXMLConfig(new File("src/main/resources/extent-config.xml"));
+	        /*Properties p = System.getProperties();
+	        p.list(System.out);*/	        
+	        Reporter.setSystemInfo("User Name",System.getProperty("user.name"));
+	        Reporter.setSystemInfo("Time Zone", System.getProperty("user.timezone"));
+	        Reporter.setSystemInfo("OS", 	"Mac");
+	        Reporter.setSystemInfo("3.0.6", "Restassured");
+	        Reporter.setTestRunnerOutput("Cucumber JUnit Test Runner");
+	 	}
+}
