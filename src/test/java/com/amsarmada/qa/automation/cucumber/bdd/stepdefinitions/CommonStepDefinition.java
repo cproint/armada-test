@@ -1,13 +1,13 @@
 package com.amsarmada.qa.automation.cucumber.bdd.stepdefinitions;
 
-import com.amsarmada.qa.automation.base.TestBaseCucumberBDD;
-
 import cucumber.api.Scenario;
 import cucumber.api.java.After;
 import cucumber.api.java.Before;
 import cucumber.api.java.en.Given;
 
-public class CommonStepDefinition extends TestBaseCucumberBDD {
+import com.amsarmada.qa.automation.util.TestUtil;
+
+public class CommonStepDefinition extends TestUtil {
 	
 	@Before
 	public void setUp(Scenario scenario) {
@@ -16,11 +16,11 @@ public class CommonStepDefinition extends TestBaseCucumberBDD {
 	
 	@Given("^contentType and authrization params for endpoint$")
 	public void contenttype_and_authrization_params_for_endpoint() {
-		getRequest();
+		givenContentTypeAndHeader();
 	}
 		
 	@After
-	public void tearDownUp(Scenario scenario) {
+	public void tearDown(Scenario scenario) {
 		logger.info("Completed scenario - " + scenario.getName());
 	}
 }

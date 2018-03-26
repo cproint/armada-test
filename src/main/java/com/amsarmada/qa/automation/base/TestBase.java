@@ -21,7 +21,7 @@ import com.relevantcodes.extentreports.LogStatus;
 
 public class TestBase extends DriverInit {
 	
-	private static final Logger logger = Logger.getLogger(TestBase.class.getName());
+	protected static final Logger logger = Logger.getLogger(TestBase.class.getName());
 	
 	public static WebDriver driver;
 	public static Properties prop;

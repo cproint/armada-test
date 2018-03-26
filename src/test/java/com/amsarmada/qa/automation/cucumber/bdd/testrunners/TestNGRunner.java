@@ -5,27 +5,30 @@ import java.io.File;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 
-import com.amsarmada.qa.automation.base.TestBaseCucumberBDD;
 import com.cucumber.listener.Reporter;
 
 import cucumber.api.CucumberOptions;
+import cucumber.api.testng.AbstractTestNGCucumberTests;
+
+import com.amsarmada.qa.automation.util.TestUtil;
 
 
 @CucumberOptions(features = {"src/test/java/com/amsarmada/qa/automation/cucumber/bdd/features/"},		//specify Features folder where all feature files exist
 				glue={"com.amsarmada.qa.automation.cucumber.bdd.stepdefinitions"},	//specify package name where where all StepDefinition files exist
 				// plugin = {"pretty:STDOUT","html:test-output", "json:json_output/cucumber.json", "junit:junit_xml/cucumber.xml",
-						plugin = {"com.cucumber.listener.ExtentCucumberFormatter:extent-report/cucumber-extent_report.html"},
+				plugin = {"com.cucumber.listener.ExtentCucumberFormatter:extent-report/cucumber-extent_report.html"},
 				 monochrome = true, //display the console output in a proper readable format
 				 strict = true, //it will check if any step is not defined in step definition file
 				 dryRun = false //to check the mapping is proper between feature file and step def file
 				 //tags = {"~@SmokeTest" , "~@RegressionTest", "~@End2End"}	
 				)
-public class TestNGRunner extends TestBaseCucumberBDD {
+public class TestNGRunner extends AbstractTestNGCucumberTests {
 		
 	@BeforeClass
     public static void setup() 
  	{
-		System.out.println(getEnvironment());
+		new TestUtil();
+		System.out.println(TestUtil.getEnvironment());
  	}
 	
 	

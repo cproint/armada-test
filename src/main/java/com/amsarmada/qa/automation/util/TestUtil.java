@@ -58,7 +58,7 @@ public class TestUtil extends TestBase {
     private static String hostCustomerId;
     private static String headerValue;
     private static String requestBody;
-    private static RequestSpecification request;
+    protected static RequestSpecification request;
     protected static JSONObject jsonObject;
     protected static JSONArray jsonArray;
     protected static Response response;
