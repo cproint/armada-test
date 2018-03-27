@@ -3,6 +3,8 @@ package com.amsarmada.qa.automation.base;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.util.Properties;
 import java.util.concurrent.TimeUnit;
 
@@ -166,10 +168,24 @@ public class TestBase extends DriverInit {
 	}
 	
 	public static void setupExtentReport(){
-		extent = new ExtentReports(System.getProperty("user.dir")+"/test-output/ExtentReport1.html", true);
-		extent.addSystemInfo("Host Name", "Murali Mac");
-		extent.addSystemInfo("User Name", "Murali HCP");
-		extent.addSystemInfo("Environment", "QA");		
+		
+		String hostname = "Unknown";
+
+		try
+		{
+		    InetAddress addr;
+		    addr = InetAddress.getLocalHost();
+		    hostname = addr.getHostName();
+		}
+		catch (UnknownHostException ex)
+		{
+		    System.out.println("Hostname can not be resolved");
+		}
+		
+		extent = new ExtentReports(System.getProperty("user.dir")+"/test-output/ExtentReport.html", true);
+		extent.addSystemInfo("Host Name", hostname);
+		extent.addSystemInfo("User Name", userName);
+		extent.addSystemInfo("Environment", environment);		
 	}
 	
 	public static void teardownExtentReport(){

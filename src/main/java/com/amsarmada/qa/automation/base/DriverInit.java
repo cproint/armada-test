@@ -31,6 +31,7 @@ public class DriverInit {
 			driver = new ChromeDriver();
 		} else if (browser.equalsIgnoreCase("firefox")){
 			System.setProperty("webdriver.gecko.driver", System.getProperty("user.dir") + "/Drivers/geckodriver");
+			System.setProperty(FirefoxDriver.SystemProperty.DRIVER_USE_MARIONETTE,"true");
 			driver = new FirefoxDriver(options); //works with Selenium 3.8.1 but not with 3.11.0
 
 		} else {

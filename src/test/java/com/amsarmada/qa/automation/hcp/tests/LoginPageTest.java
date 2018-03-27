@@ -82,18 +82,18 @@ public class LoginPageTest extends TestBase{
 		
 	}
 	//TODO: https://www.ontestautomation.com/using-the-extentreports-testng-listener-in-selenium-page-object-tests/ 
-	//Use this Retry Logic only if few Test Cases are specifically re-execute. This is not a good approach. better to apprroach at Test Suite Level (Run Time)
-	//@Test(priority = 1, retryAnalyzer = com.amsarmada.qa.qa.automation.retryanalyzer.RetryAnalyzer.class)
-	@Test(priority = 1, groups = {"sanity"}, enabled = false)
-	public void verifyLoginPageTitleTest() {
+	//Use this Retry Logic only if few Test Cases are to specifically re-run in case of failure. This is not a good approach. better to apprroach at Test Suite Level (Run Time)
+	//@Test(priority = 1, retryAnalyzer = com.amsarmada.qa.automation.retryanalyzer.RetryAnalyzer.class)
+	@Test(priority = 1, groups = {"sanity"}, enabled = true)
+	public void verifyLoginPageTitle() {
 		extentTest = extent.startTest("VerifyLoginPageTitleTest");
 
 		assertEquals("Advanced Microgrid Solutions",loginPage.verifyLoginPageTitle(),"Login Page Title Not Matched");
 		
 	}
 	
-	@Test(priority = 2, groups = {"sanity"}, enabled = false)
-	public void verifyLoginPageEmailTextBoxTest() {
+	@Test(priority = 2, groups = {"sanity"}, enabled = true)
+	public void verifyLoginPageEmailTextBox() {
 		extentTest = extent.startTest("VerifyLoginPageEmailTextBoxTest");
 
 		assertTrue(loginPage.verifyLoginEmailTextboxIsDisplayed());
@@ -101,8 +101,8 @@ public class LoginPageTest extends TestBase{
 		assertTrue(loginPage.verifyLoginEmailTextboxIsEmpty());
 	}
 	
-	@Test(priority = 3, groups = {"sanity"}, enabled = false)
-	public void verifyLoginPagePasswordTextBoxTest() {
+	@Test(priority = 3, groups = {"sanity"}, enabled = true)
+	public void verifyLoginPagePasswordTextBox() {
 		extentTest = extent.startTest("verifyLoginPagePasswordTextBoxTest");
 
 		assertTrue(loginPage.verifyLoginPasswordTextboxIsDisplayed());
@@ -111,7 +111,7 @@ public class LoginPageTest extends TestBase{
 	}
 	
 	@Test(priority = 4, groups = {"sanity"}, enabled = true)
-	public void verifyLoginButtonTest() {
+	public void verifyLoginButton() {
 		extentTest = extent.startTest("verifyLoginButtonTest");
 
 		assertTrue(loginPage.verifyLoginButtonIsDisplayed());
@@ -120,7 +120,7 @@ public class LoginPageTest extends TestBase{
 		assertEquals("Login", loginPage.verifyLoginButtonText());
 	}
 	
-	@Test(priority = 5, groups = {"sanity"}, enabled = false)
+	@Test(priority = 5, groups = {"sanity"}, enabled = true)
 	public void verifyForgotPasswordLink() {
 		extentTest = extent.startTest("verifyForgotPasswordLink");
 
@@ -128,8 +128,8 @@ public class LoginPageTest extends TestBase{
 		assertTrue(loginPage.isForgotPasswordLinkEnabled());
 	}
 	
-	@Test(priority = 6, groups = {"sanity", "regression"}, enabled = false)
-	public void verifyLoginToHCPTest() {
+	@Test(priority = 6, groups = {"sanity", "regression"}, enabled = true)
+	public void verifyLoginToHCP() {
 		extentTest = extent.startTest("verifyLoginToHCPTest");
 
 		homePage = loginPage.login(prop.getProperty("email"), prop.getProperty("password"));
