@@ -116,7 +116,7 @@ public class LoginPageTest extends TestBase{
 		extentTest = extent.startTest("verifyForgotPasswordLink");
 
 		assertTrue(loginPage.isForgotPasswordLinkDisplayed());
-		assertTrue(!loginPage.isForgotPasswordLinkEnabled());
+		assertTrue(loginPage.isForgotPasswordLinkEnabled());
 	}	
 	
 	@Test(priority = 6, groups = {"regression"}, enabled = true, dataProvider = "invalidCredentials")
