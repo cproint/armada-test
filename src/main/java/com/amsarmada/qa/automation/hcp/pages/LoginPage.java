@@ -7,6 +7,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
 import com.amsarmada.qa.automation.base.TestBase;
+import com.amsarmada.qa.automation.util.TestUtil;
 
 /**
  * @author mtulugu
@@ -38,7 +39,7 @@ public class LoginPage extends TestBase {
 	@CacheLookup
 	private WebElement forgotPasswordLink;
 
-	@FindBy(css = ".typ--error")
+	@FindBy(css = "div.mt2.typ--error")
 	@CacheLookup
 	private WebElement invalidCredentialsErrorMessage;
 	
@@ -105,6 +106,14 @@ public class LoginPage extends TestBase {
 	
 	public boolean isForgotPasswordLinkEnabled(){
 		return forgotPasswordLink.isEnabled();
+	}
+	
+	public boolean isInvalidCredentialsErrorMessageDisplayed() {
+
+		if (TestUtil.isElementPresent(driver, invalidCredentialsErrorMessage)) {
+			return true;
+		}
+		return false;
 	}
 	
 	/**

@@ -5,8 +5,8 @@ import static org.testng.Assert.assertTrue;
 
 import java.io.IOException;
 
-//import org.apache.log4j.Logger;
 import org.testng.ITestResult;
+import org.testng.Reporter;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeMethod;
@@ -46,30 +46,19 @@ public class LoginPageTest extends TestBase{
 		teardownExtentReport();	
 	}
 	
-	
-	@DataProvider
-	public Object[][] getData()
-	{
-	//Rows - Number of times your test has to be repeated.
-	//Columns - Number of parameters in test data.
-	Object[][] data = new Object[3][2];
-
-	// 1st row
-	data[0][0] ="sampleuser1";
-	data[0][1] = "abcdef";
-
-	// 2nd row
-	data[1][0] ="testuser2";
-	data[1][1] = "zxcvb";
-	
-	// 3rd row
-	data[2][0] ="guestuser3";
-	data[2][1] = "pass123";
-
-	return data;
+	@DataProvider(name = "invalidCredentials")
+	public static Object[][] invalidLoginCredentials() {
+	    return new Object[][] {
+	    							{"optimization@advmicrogrid.com", "invalidPassword"},
+	    							{"optimization@advmicrogrid.com", ""},
+	    							{"optimization@advmicrogrid.com", " "},
+	    							{"invalidemail@advmicrogrid.com", "25Stillman"},
+	    							{"", ""},
+	    							{" ", " "},
+	    							{"invali<>dem!#$%^&*()@advmicrogrid.com", "25Stillman"},
+	    							{"invalidemailformat.com", "25Stillman"}
+	    						  };
 	}
-	
-	
 	
 	@BeforeMethod
 	public void setup(){
@@ -81,8 +70,10 @@ public class LoginPageTest extends TestBase{
 		
 		
 	}
-	//TODO: https://www.ontestautomation.com/using-the-extentreports-testng-listener-in-selenium-page-object-tests/ 
-	//Use this Retry Logic only if few Test Cases are to specifically re-run in case of failure. This is not a good approach. better to apprroach at Test Suite Level (Run Time)
+
+	//Use the below Retry Logic only if few Test Cases are to specifically re-run 
+	//in case of failure. This is not a good approach. better to retest failed testcases
+	//at Test Suite Level (Run Time)
 	//@Test(priority = 1, retryAnalyzer = com.amsarmada.qa.automation.retryanalyzer.RetryAnalyzer.class)
 	@Test(priority = 1, groups = {"sanity"}, enabled = true)
 	public void verifyLoginPageTitle() {
@@ -125,19 +116,32 @@ public class LoginPageTest extends TestBase{
 		extentTest = extent.startTest("verifyForgotPasswordLink");
 
 		assertTrue(loginPage.isForgotPasswordLinkDisplayed());
-		assertTrue(loginPage.isForgotPasswordLinkEnabled());
+		assertTrue(!loginPage.isForgotPasswordLinkEnabled());
+	}	
+	
+	@Test(priority = 6, groups = {"regression"}, enabled = true, dataProvider = "invalidCredentials")
+	public void verifyLoginToHCPWithInValidCredentials(String email, String password) {
+		extentTest = extent.startTest("verifyLoginToHCPWithInValidCredentials");
+
+		try {
+			homePage = loginPage.login(email, password);
+			assertTrue(loginPage.isInvalidCredentialsErrorMessageDisplayed());
+		}
+		catch(Exception exception) {
+			logger.info("Should not be able to login with invalid credentials: " + exception.getMessage());
+			Reporter.getCurrentTestResult().setStatus(ITestResult.FAILURE);	
+		}
 	}
 	
-	@Test(priority = 6, groups = {"sanity", "regression"}, enabled = true)
-	public void verifyLoginToHCP() {
-		extentTest = extent.startTest("verifyLoginToHCPTest");
+	@Test(priority = 7, groups = {"sanity", "regression"}, enabled = true)
+	public void verifyLoginToHCPWithValidCredentials() {
+		extentTest = extent.startTest("verifyLoginToHCPWithValidCredentials");
 
 		homePage = loginPage.login(prop.getProperty("email"), prop.getProperty("password"));
 		assertTrue(homePage.isHomePageImageDisplayed());		
 	}
 	
 
-	
 	@AfterMethod
 	public void tearDown(ITestResult result) throws IOException {
 		takeScreenshotOnTestFailure(result);

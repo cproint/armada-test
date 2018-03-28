@@ -202,6 +202,7 @@ public class TestBase extends DriverInit {
 			String screenshotPath = TestUtil.getScreenshot(driver, result.getName());
 			extentTest.log(LogStatus.FAIL, extentTest.addScreenCapture(screenshotPath)); //to add screenshot in extent report
 			//extentTest.log(LogStatus.FAIL, extentTest.addScreencast(screenshotPath)); //to add screencast/video in extent report
+			//TODO: https://stackoverflow.com/questions/48546783/how-to-record-a-video-in-selenium-webdriver-and-java-api
 		}
 		else if(result.getStatus()==ITestResult.SKIP){
 			extentTest.log(LogStatus.SKIP, "Test Case SKIPPED IS " + result.getName());
