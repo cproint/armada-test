@@ -1,6 +1,6 @@
 # armada-test repo contains integration tests that are managed/owned by QA Team.
 
-*A. Framework / Commmon Infrastrcture*
+*A. Framework / Infrastrcture / Commmon Packages *
 
 1). This framework is designed to run common framework for all different type of tests (UI, Backend, Cucumber BDD, and Datavalidation tests). Some of the packages are being common across all these tests.
 
@@ -24,6 +24,8 @@
 
 *B. Selenium UI Tests:* 
 
+Tech Stack: Java 8, Selenium WebDriver, TestNG, Extent Reports, log4j, Maven 
+
 1) These tests are designed using Page Object Model (POM) Pattern where each page of web app is considered as individual Page Object or Page Class
 
 2) All Page Classes for HCP Web App are defined under com.amsarmada.qa.automation.hcp.pages. Each java class under this package refer to each web page as the name indicates
@@ -38,6 +40,8 @@
 
 *C. RestAPI / Endpoint Tests:* 
 
+Tech Stack: Java 8, RestAssured Framework, TestNG, Extent Reports, log4j, Maven 
+
 1) These tests are designed using RestAssured framework
 
 2) All endpoints relevant to each resource is created as separate java class. For example, all ServiceAccount endpoints are grouped in ServerAccountEndpoint.java class 
@@ -49,6 +53,8 @@
 5) Every Test Run creates an Extent Test Report file "ExtentReport.html" located under test-output folder
 
 *D. Cucumber BDD Tests:* 
+
+Tech Stack: Java 8, TestNG/JUnit, Cucumber, Gherkin, RestAssured Framework, Extent Reports, log4j, Maven 
 
 1) The goal of Cucubmber BDD Tests are to run smoke/sanity tests on rest endpoints. These are sanity tests are defined using Cucumber because it will be useful as foundation for working in the Scrum Team where all tests should be in the format of Given-When-Then format where feature files can be written by Product Managers or Product Owners and implementations (Step Definions) can be implemented by QA Engineers.
 
