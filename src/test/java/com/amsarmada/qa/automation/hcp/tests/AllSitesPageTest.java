@@ -2,14 +2,16 @@ package com.amsarmada.qa.automation.hcp.tests;
 
 import static org.testng.Assert.assertTrue;
 
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.AfterTest;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
 import com.amsarmada.qa.automation.base.TestBase;
+import com.amsarmada.qa.automation.hcp.pages.AllSitesPage;
 import com.amsarmada.qa.automation.hcp.pages.HomePage;
 import com.amsarmada.qa.automation.hcp.pages.LoginPage;
-import com.amsarmada.qa.automation.hcp.pages.AllSitesPage;
 
 /**
  * @author mtulugu
@@ -26,9 +28,18 @@ public class AllSitesPageTest extends TestBase {
 		super();
 	}
 	
-	/** Some QA folks favor that each test case should be independant of each other. Means, browser should open and close for every testcase. If so, change BeforeClass to BeforeMethod. 
-	 */	
-	@BeforeClass
+	@BeforeTest
+	public void setExtent(){
+		setupExtentReport();
+	}
+	
+	@AfterTest
+	public void endReport(){
+		teardownExtentReport();	
+	}
+	
+
+	@BeforeMethod
 	public void setup(){
 		
 		launchBrowser();
@@ -39,16 +50,20 @@ public class AllSitesPageTest extends TestBase {
 	}
 	
 	@Test(priority = 1, groups = {"sanity"}, enabled = true)
-	public void VerifyIfMapLinkIsDisplayed(){
+	public void VerifyIfMapLinkIsDisplayed() {
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 		assertTrue(allSitesPage.isMapLinkDisplayed());
 	}
 	
 	@Test(priority = 2, groups = {"sanity"}, enabled = true)
-	public void VerifyIfTableLinkIsDisplayed(){
+	public void VerifyIfTableLinkIsDisplayed() {
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 		assertTrue(allSitesPage.isTableLinkDisplayed());
 	}
 	
-	@AfterClass
+	@AfterMethod
 	public void tearDown(){
 		driver.quit();
 	}

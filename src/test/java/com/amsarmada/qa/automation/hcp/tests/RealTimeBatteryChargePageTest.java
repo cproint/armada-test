@@ -3,10 +3,14 @@ package com.amsarmada.qa.automation.hcp.tests;
 
 import static org.testng.Assert.assertTrue;
 
+import java.io.IOException;
 import java.text.ParseException;
 
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
+import org.testng.ITestResult;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.AfterTest;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
 import com.amsarmada.qa.automation.base.TestBase;
@@ -24,7 +28,18 @@ public class RealTimeBatteryChargePageTest extends TestBase{
 		super();
 	}
 	
-	@BeforeClass
+	
+	@BeforeTest
+	public void setExtent(){
+		setupExtentReport();
+	}
+	
+	@AfterTest
+	public void endReport(){
+		teardownExtentReport();	
+	}
+	
+	@BeforeMethod
 	public void setup(){
 		
 		launchBrowser();
@@ -37,143 +52,198 @@ public class RealTimeBatteryChargePageTest extends TestBase{
 	
 	@Test(priority = 1, groups = {"sanity"}, enabled = true)
 	public void VerifyIfBatteryChargeChartMenuItemIsDisplayed() {
-	realTimeBatteryChargePage.isBatteryChargeDropDownMenuItemPresent();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isBatteryChargeDropDownMenuItemPresent();		
 	}
 	
 	@Test(priority = 2, groups = {"sanity"}, enabled = true)
 	public void VerifyIfMarketPriceDropDownMenuItemIsDisplayed() {
-	realTimeBatteryChargePage.isMarketPriceDropDownMenuItemPresent();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isMarketPriceDropDownMenuItemPresent();		
 	}
 	
 	@Test(priority = 3, groups = {"sanity"}, enabled = true)
 	public void VerifyIfCAISOCarbonIntensityMenuItemIsDisplayed() {
-	realTimeBatteryChargePage.isCAISOCarbonIntensityMenuItemLinkPresent();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isCAISOCarbonIntensityMenuItemLinkPresent();		
 	}
 	
 	@Test(priority = 4, groups = {"sanity"}, enabled = true)
 	public void VerifyIfEnergyUsageTitleTextIsDisplayed() {
-	realTimeBatteryChargePage.isEnergyUsageTitleTextDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());	
+		realTimeBatteryChargePage.isEnergyUsageTitleTextDisplayed();		
 	}
 		
 	@Test(priority = 5, groups = {"sanity"}, enabled = true)
 	public void VerifyIfBatteryChargeTitleTextIsDisplayed() {
-	realTimeBatteryChargePage.isBatteryChargeTitleTextDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isBatteryChargeTitleTextDisplayed();		
 	}
 	
 	@Test(priority = 6, groups = {"sanity"}, enabled = true)
 	public void VerifyIfDropDownFilterByDateRangeIsDisplayed() {
-	realTimeBatteryChargePage.isDropDownFilterByDateRangeDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isDropDownFilterByDateRangeDisplayed();		
 	}
 		
 	@Test(priority = 7, groups = {"sanity"}, enabled = true)
 	public void VerifyIfLeftArrowZoomerOutIsDisplayed() {
-	realTimeBatteryChargePage.isLeftArrowZoomerOutDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isLeftArrowZoomerOutDisplayed();		
 	}
 	
 	@Test(priority = 8, groups = {"sanity"}, enabled = true)
 	public void VerifyIfMinusZoomerIsDisplayed() {
-	realTimeBatteryChargePage.isMinusZoomerDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isMinusZoomerDisplayed();		
 	}
 	
 	@Test(priority = 9, groups = {"sanity"}, enabled = true)
 	public void VerifyIfLeftArrowZoomerInIsDisplayed() {
-	realTimeBatteryChargePage.isLeftArrowZoomerInDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isLeftArrowZoomerInDisplayed();		
 	}
 	
 	@Test(priority = 10, groups = {"sanity"}, enabled = true)
 	public void VerifyIfPlusZoomerIsDisplayed() {
-	realTimeBatteryChargePage.isPlusZoomerDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isPlusZoomerDisplayed();		
 	}
 	
 	@Test(priority = 11, groups = {"sanity"}, enabled = true)
 	public void VerifyIfDateRangeIsDisplayed() {
-	realTimeBatteryChargePage.isDateRangeDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isDateRangeDisplayed();		
 	}
 	
 	@Test(priority = 12, groups = {"sanity"}, enabled = true)
 	public void VerifyIfTimeIsDisplayed() {
-	realTimeBatteryChargePage.isTimeDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isTimeDisplayed();		
 	}
 	
 	@Test(priority = 13, groups = {"sanity"}, enabled = true)
 	public void VerifyIfLegendGridIsDisplayed() {
-	realTimeBatteryChargePage.isLegendGridDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isLegendGridDisplayed();		
 	}
 	
 	@Test(priority = 14, groups = {"sanity"}, enabled = true)
 	public void VerifyIfLegendTotalBuildingIsDisplayed() {
-	realTimeBatteryChargePage.isLegendTotalBuildingDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isLegendTotalBuildingDisplayed();		
 	}
 	
 	@Test(priority = 15, groups = {"sanity"}, enabled = true)
 	public void VerifyIfLegendBatteryIsDisplayed() {
-	realTimeBatteryChargePage.isLegendBatteryDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isLegendBatteryDisplayed();		
 	}
 	
 	@Test(priority = 16, groups = {"sanity"}, enabled = true)
 	public void VerifyIfLegendBatteryChargingLevelIsDisplayed() {
-	realTimeBatteryChargePage.isLegendBatteryChargingLevelDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isLegendBatteryChargingLevelDisplayed();		
 	}
 	
 
 	@Test(priority = 17, groups = {"sanity"}, enabled = true)
 	public void VerifyIfLegendGridValueIsDisplayed() {
-	realTimeBatteryChargePage.isLegendGridValueDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isLegendGridValueDisplayed();		
 	}
 
 	@Test(priority = 18, groups = {"sanity"}, enabled = true)
 	public void VerifyIfLegendTotalBuildingValueIsDisplayed() {
-	realTimeBatteryChargePage.isLegendTotalBuildingValueDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isLegendTotalBuildingValueDisplayed();		
 	}
 
 	@Test(priority = 19, groups = {"sanity"}, enabled = true)
 	public void VerifyIfLegendBatteryValueIsDisplayed() {
-	realTimeBatteryChargePage.isLegendBatteryValueDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isLegendBatteryValueDisplayed();		
 	}
 
 	@Test(priority = 20, groups = {"sanity"}, enabled = true)
 	public void VerifyIfLegendBatteryChargingLevelPercentageIsDisplayed() {
-	realTimeBatteryChargePage.isLegendBatteryChargingLevelPercentageDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isLegendBatteryChargingLevelPercentageDisplayed();		
 	}
 
 	@Test(priority = 21, groups = {"sanity"}, enabled = true)
 	public void VerifyIfEnergyUsageChartIsDisplayed() {
-	realTimeBatteryChargePage.isEnergyUsageChartDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isEnergyUsageChartDisplayed();		
 	}
 
 	@Test(priority = 22, groups = {"sanity"}, enabled = true)
 	public void VerifyIfBatteryChargeChartIsDisplayed() {
-	realTimeBatteryChargePage.isBatteryChargeChartDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isBatteryChargeChartDisplayed();		
 	}
 
 	@Test(priority = 23, groups = {"sanity"}, enabled = true)
 	public void VerifyIfEnergyUsageChartTitleIsDisplayed() {
-	realTimeBatteryChargePage.isEnergyUsageChartTitleDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isEnergyUsageChartTitleDisplayed();		
 	}
 
 	@Test(priority = 24, groups = {"sanity"}, enabled = true)
 	public void VerifyIfBatteryChargeChartTitleIsDisplayed() {
-	realTimeBatteryChargePage.isBatteryChargeChartTitleDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isBatteryChargeChartTitleDisplayed();		
 	}
 
 	@Test(priority = 25, groups = {"sanity"}, enabled = true)
 	public void VerifyIfSetHomePageLinkIsDisplayed() {
-	realTimeBatteryChargePage.isSetHomePageLinkDisplayed();		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isSetHomePageLinkDisplayed();		
 	}
 
 	@Test(priority = 26, groups = {"sanity"}, enabled = true)
 	public void VerifyIfExportDataAsCSVFileLinkIsDisplayed() throws InterruptedException {
-	realTimeBatteryChargePage.isExportDataAsCSVFileLinkDisplayed();	
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+		realTimeBatteryChargePage.isExportDataAsCSVFileLinkDisplayed();	
 	}
 
 	@Test(priority = 27, groups = {"sanity"}, enabled = true)
-	public void VerifyDataPointsOnBatteryChargePage() throws InterruptedException, ParseException {		
+	public void VerifyDataPointsOnBatteryChargePage() throws InterruptedException, ParseException {
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 		assertTrue(realTimeBatteryChargePage.getDataPointsGridValueBatteryValueAndBatteryChargingLevelPercentagefromBatteryChargePage()
 			.equalsIgnoreCase(realTimeBatteryChargePage.getBatteryChargeValuesFromEndPoint()));
 	}
 
-	@AfterClass
-	public void tearDown(){
+	@AfterMethod
+	public void tearDown(ITestResult result) throws IOException {
+		takeScreenshotOnTestFailure(result);
 		driver.quit();
 	}
 	

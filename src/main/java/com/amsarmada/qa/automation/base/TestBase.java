@@ -211,11 +211,8 @@ public class TestBase extends DriverInit {
 			extentTest.log(LogStatus.PASS, "Test Case PASSED IS " + result.getName());
 
 		}
-		
-		
+				
 		extent.endTest(extentTest); //ending test and ends the current test and prepare to create html report
 
 	}
-	
-
 }

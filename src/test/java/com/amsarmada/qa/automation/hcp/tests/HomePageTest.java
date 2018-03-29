@@ -2,8 +2,13 @@ package com.amsarmada.qa.automation.hcp.tests;
 
 import static org.testng.Assert.assertTrue;
 
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
+import java.io.IOException;
+
+import org.testng.ITestResult;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.AfterTest;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
 import com.amsarmada.qa.automation.base.TestBase;
@@ -26,9 +31,19 @@ public class HomePageTest extends TestBase {
 		super();
 	}
 	
-	/** Some QA folks favor that each test case should be independant of each other. Means, browser should open and close for every testcase. If so, change BeforeClass to BeforeMethod. 
-	 */	
-	@BeforeClass
+	
+	@BeforeTest
+	public void setExtent(){
+		setupExtentReport();
+	}
+	
+	@AfterTest
+	public void endReport(){
+		teardownExtentReport();	
+	}
+
+
+	@BeforeMethod
 	public void setup(){
 		
 		launchBrowser();
@@ -39,38 +54,51 @@ public class HomePageTest extends TestBase {
 	
 	@Test(priority = 1, groups = {"sanity"}, enabled = false)
 	public void VerifyHomePageImageTest(){
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 		assertTrue(homePage.isHomePageImageDisplayed());
 	}
 	
 	@Test(priority = 2, groups = {"sanity"}, enabled = false)
 	public void VerifyOverviewPageLinkdispayedTest(){
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 		assertTrue(homePage.isOverviewPageLinkdispayed());
 	}
 
 	@Test(priority = 3, groups = {"sanity"}, enabled = false)
 	public void VerifyRealTimeDataPageLinkDisplayedTest(){
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 		assertTrue(homePage.isRealTimeDataPageLinkDisplayed());
 	}
 	
 	@Test(priority = 4, groups = {"sanity"}, enabled = false)
 	public void VerifyTrendsPageLinkDisplayedTest(){
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 		assertTrue(homePage.isTrendsPageLinkDisplayed());
 	}
 	
 	@Test(priority = 5, groups = {"sanity"}, enabled = false)
 	public void VerifyEnergySupplyPageLinkDisplayedTest(){
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 		assertTrue(homePage.isEnergySupplyPageLinkDisplayed());
 	}
 	
 	@Test(priority = 6, groups = {"sanity"}, enabled = true)
 	public void clickHomePageImageTest(){		
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 		homePage.clickOverviewPageLink();
 		assertTrue(overviewPage.isOverviewPageLinkHighlighted());		
 	}
 	
-	@AfterClass
-	public void tearDown(){
-		driver.quit();
+	@AfterMethod
+	public void tearDown(ITestResult result) throws IOException {
+		takeScreenshotOnTestFailure(result);
+		driver.quit();	
 	}
 	
 

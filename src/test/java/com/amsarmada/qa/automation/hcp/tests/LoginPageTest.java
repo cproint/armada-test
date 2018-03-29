@@ -29,12 +29,10 @@ public class LoginPageTest extends TestBase{
 	
 	LoginPage loginPage;
 	HomePage homePage;
-	
 
 	public LoginPageTest() {
 		super();
 	}
-	
 	
 	@BeforeTest
 	public void setExtent(){
@@ -77,16 +75,17 @@ public class LoginPageTest extends TestBase{
 	//@Test(priority = 1, retryAnalyzer = com.amsarmada.qa.automation.retryanalyzer.RetryAnalyzer.class)
 	@Test(priority = 1, groups = {"sanity"}, enabled = true)
 	public void verifyLoginPageTitle() {
-		extentTest = extent.startTest("VerifyLoginPageTitleTest");
-
+		// TODO: Tried with this.getClass().getEnclosingMethod().getName()... Not working...shows NP Exception  
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 		assertEquals("Advanced Microgrid Solutions",loginPage.verifyLoginPageTitle(),"Login Page Title Not Matched");
 		
 	}
 	
 	@Test(priority = 2, groups = {"sanity"}, enabled = true)
 	public void verifyLoginPageEmailTextBox() {
-		extentTest = extent.startTest("VerifyLoginPageEmailTextBoxTest");
-
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 		assertTrue(loginPage.verifyLoginEmailTextboxIsDisplayed());
 		assertTrue(loginPage.verifyLoginEmailTextboxIsEnabled());
 		assertTrue(loginPage.verifyLoginEmailTextboxIsEmpty());
@@ -94,8 +93,8 @@ public class LoginPageTest extends TestBase{
 	
 	@Test(priority = 3, groups = {"sanity"}, enabled = true)
 	public void verifyLoginPagePasswordTextBox() {
-		extentTest = extent.startTest("verifyLoginPagePasswordTextBoxTest");
-
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 		assertTrue(loginPage.verifyLoginPasswordTextboxIsDisplayed());
 		assertTrue(loginPage.verifyLoginPasswordTextboxIsEnabled());
 		assertTrue(loginPage.verifyLoginPasswordTextboxIsEmpty());
@@ -103,8 +102,8 @@ public class LoginPageTest extends TestBase{
 	
 	@Test(priority = 4, groups = {"sanity"}, enabled = true)
 	public void verifyLoginButton() {
-		extentTest = extent.startTest("verifyLoginButtonTest");
-
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 		assertTrue(loginPage.verifyLoginButtonIsDisplayed());
 		assertTrue(loginPage.verifyLoginButtonIsEnabled());
 		assertTrue(loginPage.verifyLoginPasswordTextboxIsEmpty());
@@ -113,16 +112,16 @@ public class LoginPageTest extends TestBase{
 	
 	@Test(priority = 5, groups = {"sanity"}, enabled = true)
 	public void verifyForgotPasswordLink() {
-		extentTest = extent.startTest("verifyForgotPasswordLink");
-
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 		assertTrue(loginPage.isForgotPasswordLinkDisplayed());
 		assertTrue(loginPage.isForgotPasswordLinkEnabled());
 	}	
 	
 	@Test(priority = 6, groups = {"regression"}, enabled = true, dataProvider = "invalidCredentials")
 	public void verifyLoginToHCPWithInValidCredentials(String email, String password) {
-		extentTest = extent.startTest("verifyLoginToHCPWithInValidCredentials");
-
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 		try {
 			homePage = loginPage.login(email, password);
 			assertTrue(loginPage.isInvalidCredentialsErrorMessageDisplayed());
@@ -135,8 +134,8 @@ public class LoginPageTest extends TestBase{
 	
 	@Test(priority = 7, groups = {"sanity", "regression"}, enabled = true)
 	public void verifyLoginToHCPWithValidCredentials() {
-		extentTest = extent.startTest("verifyLoginToHCPWithValidCredentials");
-
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 		homePage = loginPage.login(prop.getProperty("email"), prop.getProperty("password"));
 		assertTrue(homePage.isHomePageImageDisplayed());		
 	}

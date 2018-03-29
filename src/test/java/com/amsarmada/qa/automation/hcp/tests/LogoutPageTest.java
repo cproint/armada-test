@@ -2,7 +2,12 @@ package com.amsarmada.qa.automation.hcp.tests;
 
 import static org.testng.Assert.assertTrue;
 
+import java.io.IOException;
+
+import org.testng.ITestResult;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterTest;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
 
@@ -26,6 +31,16 @@ public class LogoutPageTest extends TestBase{
 	}
 	
 	@BeforeTest
+	public void setExtent(){
+		setupExtentReport();
+	}
+	
+	@AfterTest
+	public void endReport(){
+		teardownExtentReport();	
+	}
+	
+	@BeforeMethod
 	public void setup(){	
 	}
 	
@@ -40,6 +55,9 @@ public class LogoutPageTest extends TestBase{
 	
 	@Test(priority = 1, groups = {"sanity"}, enabled = true)
 	public void VerifyIfLoginPageIsDisplayed1() {
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+
 		setupForLogoutLinkFromHomePage();
 		assertTrue(logoutPage.isLoginPageDisplayed());
 		driver.quit();
@@ -58,15 +76,19 @@ public class LogoutPageTest extends TestBase{
 	
 	@Test(priority = 2, groups = {"sanity"}, enabled = true)
 	public void VerifyIfLoginPageIsDisplayed2() {
+		class Local{};
+		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
+
 		setupForLogoutLinkFromProfilePage();
 		assertTrue(logoutPage.isLoginPageDisplayed());
 		driver.quit(); //TODO: Why browser does not close after each test?
 	}
 		
-	@AfterTest
-	public void tearDown(){
-		driver.quit();
-
+	@AfterMethod
+	public void tearDown(ITestResult result) throws IOException {
+		takeScreenshotOnTestFailure(result);
+		driver.quit();	
 	}
+	
 
 }

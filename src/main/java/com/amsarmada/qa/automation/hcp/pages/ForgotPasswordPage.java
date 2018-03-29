@@ -33,63 +33,56 @@ public class ForgotPasswordPage extends TestBase{
 	@CacheLookup
 	private WebElement errorMessageWithEmptyResetEmail;
 	
-	
 	public ForgotPasswordPage(){
 		PageFactory.initElements(driver, this);
 	}
 	
 	//Actions
 	
-	public boolean verifyResetEmailTextBoxIsDispayed(){
+	public boolean verifyResetEmailTextBoxIsDispayed() {
 		return resetEmailTextBox.isDisplayed();
 	}
 	
-	public boolean verifyResetEmailTextBoxIsEnabled(){
+	public boolean verifyResetEmailTextBoxIsEnabled() {
 		return resetEmailTextBox.isEnabled();
 	}
 	
-	public boolean verifyResetEmailTextBoxIsEmpty(){
+	public boolean verifyResetEmailTextBoxIsEmpty() {
 		return resetEmailTextBox.getText().isEmpty();
 	}
 
-	public boolean verifyResetButtonIsDisplayed(){
+	public boolean verifyResetButtonIsDisplayed() {
 		return resetButton.isDisplayed();
 	}
 	
-	public boolean verifyResetButtonIsEnabled(){
+	public boolean verifyResetButtonIsEnabled() {
 		return resetButton.isEnabled();
 	}
 	
-	public String verifyResetButtonText(){
+	public String verifyResetButtonText() {
 		return resetButton.getText();
 	}
 	
-	public boolean isForgotPasswordLinkDisplayed(){
+	public boolean isForgotPasswordLinkDisplayed() {
 		return cancelResetLink.isDisplayed();
 	}
 	
-	public boolean isForgotPasswordLinkEnabled(){
+	public boolean isForgotPasswordLinkEnabled() {
 		return cancelResetLink.isEnabled();
 	}
 	
-	public String getErrorMessageWithEmptyResetEmail(){
+	public String getErrorMessageWithEmptyResetEmail() {
 		return errorMessageWithEmptyResetEmail.getText();
 	}
 	
-	
-	public void clickResetButtonWithNoResetEmail(){
+	public void clickResetButtonWithNoResetEmail() {
 		resetButton.click();
 	}
-	
-	public LoginPage clickResetButtonWithResetEmail(){
+
+	public LoginPage clickResetButtonWithResetEmail() {
 		resetEmailTextBox.sendKeys("test@ams.com");
 		cancelResetLink.click();
 		return new LoginPage();
 	}
 	
-	
-
 }
-
-
-
