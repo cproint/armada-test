@@ -1,1 +1,10 @@
 /target/
+/test-output/
+/FailedTestsScreenshots/
+/screenshots/
+/extent-report/
+log4j_output.html
+log4j.log
+Selenium_Automation_log4j_Output.html
+selenium_automation_log4j.log
+
