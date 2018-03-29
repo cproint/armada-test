@@ -2,9 +2,9 @@
 
 *A. Framework / Commmon Infrastrcture*
 
-1) This framework is designed to run common framework for all different type of tests (UI, Backend, Cucumber BDD, and Datavalidation tests). Some of the packages are being common across all these tests.
+1). This framework is designed to run common framework for all different type of tests (UI, Backend, Cucumber BDD, and Datavalidation tests). Some of the packages are being common across all these tests.
 
-2) com.amsarmada.qa.automation.base: TestBase.java loads config file with various key-value properties. Every TestClass extends TestBase.java. 
+2). com.amsarmada.qa.automation.base: TestBase.java loads config file with various key-value properties. Every TestClass extends TestBase.java. 
 
 3). com.amsarmada.qa.automation.base: DriverInit.java loads initializes Selenium Web Driver which is being used in Selenium UI Tests
 
