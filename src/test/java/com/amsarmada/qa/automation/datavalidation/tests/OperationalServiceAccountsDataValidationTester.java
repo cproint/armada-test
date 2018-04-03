@@ -49,83 +49,35 @@ import io.restassured.response.Response;
 
 public class OperationalServiceAccountsDataValidationTester extends TestUtil {
 
-	//JSONArray jsonArray;
-	//JSONObject jsonObj;
-	Response resp;
-
-
-
-
-	DateFormat simpleDateFormat;
 	SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
-	Calendar calendar;
 
-	String sqlQuery;
-	String latestHistoricalWeatherData;
-	String latestLMPData;
-	String latestGreenHouseEmissionData;
-	String latestUtilityAPIData;
-	String serviceAccountId;
+
+
 	String svcAccountNumber;
 	String svcAccountName;
-	double latitude;
-	String operationalServiceAccountId;
-	String operationalGatewayId;
-	String serviceAccountName;
-	String utilityServiceAccountNumber;
-	String organizationId;
-	String organizationName;
+	
+
 	String balancingAuthorityId;
 	String market;
 	String node;
-	String latestmeasurementTimeFromGateway;
-	Date latestBillDate;
+
 	String getDateStringFromEndPoint;
 	Date DateFromEndPoint;
-	DateTime currentDateInJodaTime;
-	String interval_Data_Start_Date;
-	String intervalStartDate;
-	String intervalEndDate;
-	String interval_Data_End_Date;
-	DateTime parsedIntervalStartDate;
-	DateTime parsedIntervalEndDate;
-	DateTime getDateFromEndPoint;
-	LocalDate localDate;
+	
 	Date today = new Date();
-	LocalDate yesterday;
-	double firstBillCost;
-	double lastBillCost;
 
-	String first_Bill_End_Date;
-	String firstBillEndDate;
-	DateTime parsedFirstBillEndDate;
-
-	String last_Bill_End_Date;
-	String lastBillEndDate;
-	DateTime parsedLastBillEndDate;
 	DateTime intervalendDate, billEndDate;
 
-	DateTimeFormatter dtf;
-	String currentDate;
 	Interval interval;
 	Duration duration;
 
-	String headerValue;
 
-	String clientId;
-	String adminUserName;
-	String adminPassword;
-	String connection;
-	String grantType;
-	String scope;
 	int total_Days_Solar_Interval_data_Available;
 	int counter_For_Latest_Data_Exists;
 	int counter_For_Data_Exists_But_Not_Latest;
 	int counter_For_No_Data_Exists;
 
 	List<Integer> operationalGateWayIds = null;
-
-	String environment;
 	
 	@BeforeClass(alwaysRun = true)
 	public void setUp() {
