@@ -43,9 +43,9 @@ public class TestBase extends DriverInit {
 	protected static String environment;
 
 	protected static String baseURI;
-	protected static String dbURL;
-	protected static String dbUserName;
-	protected static String dbPassword;
+	public static String dbURL;
+	public static String dbUserName;
+	public static String dbPassword;
 
 	protected static String serviceAccountName;
 

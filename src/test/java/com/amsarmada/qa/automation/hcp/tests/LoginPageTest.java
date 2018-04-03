@@ -23,7 +23,7 @@ import com.amsarmada.qa.automation.hcp.pages.LoginPage;
  * @author mtulugu
  *
  */
-public class LoginPageTest extends TestBase{
+public class LoginPageTest extends TestBase {
 	
 	//private static final Logger logger = Logger.getLogger(LoginPageTest.class.getName());
 	

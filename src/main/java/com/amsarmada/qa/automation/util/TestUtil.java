@@ -10,12 +10,14 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.Locale;
 import java.util.AbstractMap;
+import java.util.ArrayList;
 import java.util.Map;
 import java.util.TimeZone;
 import java.util.concurrent.TimeUnit;
@@ -38,6 +40,7 @@ import org.openqa.selenium.interactions.Action;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.Test;
 
 import com.amsarmada.qa.automation.base.TestBase;
 
@@ -45,9 +48,6 @@ import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 
 public class TestUtil extends TestBase {
-
-
-
 	
     public static String endDate;
     public static String startDate;
@@ -119,6 +119,17 @@ public class TestUtil extends TestBase {
 	private static String genabilityCalendarType;  
 	private static String assetName;
 	private static String aggregationResourceId;
+	
+	protected static ArrayList<String> listOfServiceAccountsFromUtilityAPI;
+	protected static ArrayList<String> listOfServiceAccountIdsThatExistBothInUtilityAPIAndDB;
+	protected static ArrayList<String> listOfUtilityServiceAccountNumbersThatExistBothInUtilityAPIAndDB;
+	protected static ArrayList<String> listOfServiceAccountsThatExistBothInUtilityAPIAndDBWithCityInChinoORIrvine;
+	protected static ArrayList<String> listOfOperationalServiceAccountIDsFromDB;
+	protected static ArrayList<String> listOfBalancingAuthorityIDsFromDB;
+	protected static ArrayList<String> listOfServiceAccountIDsForServiceAccountNumbersFromCSVFileToGetIntervalData;
+	protected static ArrayList<String> listOfServiceAccountIDsForServiceAccountNumbersFromCSVFileToGetBillingData;
+	protected static Date latestGenabilityCalendarEventStartDate;
+	protected static String operationalServiceAccountId;
 
 	WebElement element;
 
@@ -345,15 +356,13 @@ public class TestUtil extends TestBase {
 	        return endDate;
 	    }
 	    
-	    protected static void getDBConnection() {
+	    public static void getDBConnection() {
 	        dbConnection = null;
             try {
 				dbConnection = DriverManager.getConnection(dbURL, dbUserName, dbPassword);
 			} catch (SQLException e) {
 				e.printStackTrace();
-			}
-
-	    	
+			}    	
 	    }
 	    
 	    public static String getServiceAccountId() {
@@ -1868,6 +1877,575 @@ public class TestUtil extends TestBase {
 			return assetName;
 			
 		}
+		
+		//Used in DataValidation Tester
+		public static ArrayList<String> getListOfServiceAccountsFromUtilityAPI() {
+			
+			// Get service Account Numbers from Utility API
+			listOfServiceAccountsFromUtilityAPI = new ArrayList<String>();
+			response = given().contentType("application/json").param("access_token", "b58b9cc8822043478dd37fe46c94e321")
+					.when().get("https://utilityapi.com/api/services");
+			jsonArray = new JSONArray(response.asString());
+
+			for (int i = 0; i < jsonArray.length(); i++) {
+				// Replace non-digit like dash, spaces etc with nothing
+				listOfServiceAccountsFromUtilityAPI
+						.add(jsonArray.getJSONObject(i).getString("utility_service_id").replaceAll("\\D+", ""));
+			}
+			return listOfServiceAccountsFromUtilityAPI;
+			
+		}
+		
+		// Used in DataValidation Tester
+	    public static Date getLatestGenabilityCalendarEventStartDate() {
+
+	        try {
+	        		getDBConnection();
+	            if (dbConnection == null) {
+
+	                System.out.println("Unable to connect to Database");
+
+	            } else {
+
+	    			// Get Start_Date = Current_date
+	    			calendar = new GregorianCalendar();
+	    			simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
+	    			
+	    			// Get latest event start date from Genability_Calendar table
+					calendar.add(Calendar.DATE, -50);
+					endDate = simpleDateFormat.format(calendar.getTime());
+
+					sqlQuery = "select start_time as latest_Genability_Calendar_Event_Start_Date from genability_calendar_date order by start_time desc limit 1";
+					
+					pstmt = dbConnection.prepareStatement(sqlQuery);
+					rs = pstmt.executeQuery();
+					
+					while (rs.next()) {
+
+						latestGenabilityCalendarEventStartDate = rs.getDate("latest_Genability_Calendar_Event_Start_Date");
+					}
+	            }
+	        } catch (SQLException ex) {
+	            ex.printStackTrace();
+	        } finally {
+	            try {
+	                if (pstmt != null) {
+	                    pstmt.close();
+	                }
+	                if (dbConnection != null && !dbConnection.isClosed()) {
+	                    dbConnection.close();
+	                }
+
+	            } catch (SQLException ex) {
+	                ex.printStackTrace();
+	            }
+	        }
+	        return latestGenabilityCalendarEventStartDate;
+	    }
+	    
+		// Used in DataValidation Tester
+	    public static ArrayList<String> getListOfServiceAccountIdsThatExistBothInUtilityAPIAndDB() {
+
+	        try {
+	        		getDBConnection();
+	            if (dbConnection == null) {
+
+	                System.out.println("Unable to connect to Database");
+
+	            } else {
+
+					// Get all Service Account Ids that are common between
+					// UtilityAPI and DB
+					// 1) Get all service accounts from service account table in
+					// Database 2) Verify if Service Account Id (from DB) also exist
+					// in Utility API 3) Create new list of Service Accounts that
+					// exists both in DB and UtilityAPI
+
+					listOfServiceAccountIdsThatExistBothInUtilityAPIAndDB = new ArrayList<String>();
+					sqlQuery = "select utility_service_account_number as utility_Service_Account_Number,service_account_id as service_Account_Id from service_account where permit_to_operate is NOT NULL and service_account_id::text not like '9%' order by service_account_id asc";
+
+					pstmt = dbConnection.prepareStatement(sqlQuery);
+					rs = pstmt.executeQuery();
+					
+					while (rs.next()) {
+
+						utilityServiceAccountNumber = rs.getString("utility_Service_Account_Number");
+						serviceAccountId = rs.getString("service_Account_Id");
+
+						if (getListOfServiceAccountsFromUtilityAPI().contains(utilityServiceAccountNumber)) {
+
+							listOfServiceAccountIdsThatExistBothInUtilityAPIAndDB.add(serviceAccountId);
+
+						}
+					}
+
+	            }
+	        } catch (SQLException ex) {
+	            ex.printStackTrace();
+	        } finally {
+	            try {
+	                if (pstmt != null) {
+	                    pstmt.close();
+	                }
+	                if (dbConnection != null && !dbConnection.isClosed()) {
+	                    dbConnection.close();
+	                }
+
+	            } catch (SQLException ex) {
+	                ex.printStackTrace();
+	            }
+	        }
+	        return listOfServiceAccountIdsThatExistBothInUtilityAPIAndDB;
+	    }
+	    
+		// Used in DataValidation Tester
+	    public static ArrayList<String> getListOfServiceAccountsThatExistBothInUtilityAPIAndDBWithCityInChinoORIrvine() {
+
+	        try {
+	        		getDBConnection();
+	            if (dbConnection == null) {
+
+	                System.out.println("Unable to connect to Database");
+
+	            } else {
+
+					// Get all Service Account Ids that are common between
+					// UtilityAPI and DB and utility_customer_city in
+					// ('Chino','Irvine') to test weather endpoint AMS-1932
+
+					// 1) Get all service accounts from service account table in
+					// Database 2) Verify if Service Account Id (from DB) also exist
+					// in Utility API 3) Create new list of Service Accounts that
+					// exists both in DB and UtilityAPI
+
+					listOfServiceAccountsThatExistBothInUtilityAPIAndDBWithCityInChinoORIrvine = new ArrayList<String>();
+					sqlQuery = "select utility_service_account_number as utility_Service_Account_Number,service_account_id as service_Account_Id from service_account where utility_customer_city in ('Chino','Irvine') order by service_account_id asc";
+
+					pstmt = dbConnection.prepareStatement(sqlQuery);
+					rs = pstmt.executeQuery();
+					
+					while (rs.next()) {
+
+						utilityServiceAccountNumber = rs.getString("utility_Service_Account_Number");
+						serviceAccountId = rs.getString("service_Account_Id");
+
+						if (getListOfServiceAccountsFromUtilityAPI().contains(utilityServiceAccountNumber)) {
+
+							listOfServiceAccountsThatExistBothInUtilityAPIAndDBWithCityInChinoORIrvine
+									.add(serviceAccountId);
+
+						}
+					}
+	            }
+	        } catch (SQLException ex) {
+	            ex.printStackTrace();
+	        } finally {
+	            try {
+	                if (pstmt != null) {
+	                    pstmt.close();
+	                }
+	                if (dbConnection != null && !dbConnection.isClosed()) {
+	                    dbConnection.close();
+	                }
+
+	            } catch (SQLException ex) {
+	                ex.printStackTrace();
+	            }
+	        }
+	        return listOfServiceAccountsThatExistBothInUtilityAPIAndDBWithCityInChinoORIrvine;
+	    }
+	    
+		// Used in DataValidation Tester
+	    public static ArrayList<String> getListOfBalancingAuthorityIDsFromDB() {
+
+	        try {
+	        		getDBConnection();
+	            if (dbConnection == null) {
+
+	                System.out.println("Unable to connect to Database");
+
+	            } else {
+
+					// Get all Balancing Authority Ids from Database
+
+					listOfBalancingAuthorityIDsFromDB = new ArrayList<String>();
+					sqlQuery = "select distinct b.balancing_authority_id as balancing_authority_id from balancing_authority b order by b.balancing_authority_id asc";
+
+					pstmt = dbConnection.prepareStatement(sqlQuery);
+					rs = pstmt.executeQuery();
+					
+					while (rs.next()) {
+						balancingAuthorityId = rs.getString("balancing_authority_id");
+						listOfBalancingAuthorityIDsFromDB.add(balancingAuthorityId);
+
+					}
+	            }
+	        } catch (SQLException ex) {
+	            ex.printStackTrace();
+	        } finally {
+	            try {
+	                if (pstmt != null) {
+	                    pstmt.close();
+	                }
+	                if (dbConnection != null && !dbConnection.isClosed()) {
+	                    dbConnection.close();
+	                }
+
+	            } catch (SQLException ex) {
+	                ex.printStackTrace();
+	            }
+	        }
+	        return listOfBalancingAuthorityIDsFromDB;
+	    }
+
+		// Used in DataValidation Tester
+	    public static ArrayList<String> getListOfOperationalServiceAccountIDsFromDB() {
+
+	        try {
+	        		getDBConnection();
+	            if (dbConnection == null) {
+
+	                System.out.println("Unable to connect to Database");
+
+	            } else {
+
+					// Get Operational Service Account IDs from Database
+
+					listOfOperationalServiceAccountIDsFromDB = new ArrayList<String>();
+					sqlQuery = "select service_account_id as operational_Service_Account_Id from service_account where permit_to_operate is not NULL order by service_account_id asc";
+
+					pstmt = dbConnection.prepareStatement(sqlQuery);
+					rs = pstmt.executeQuery();
+					
+					while (rs.next()) {
+						operationalServiceAccountId = rs.getString("operational_Service_Account_Id");
+						listOfOperationalServiceAccountIDsFromDB.add(operationalServiceAccountId);
+
+					}
+	            }
+	        } catch (SQLException ex) {
+	            ex.printStackTrace();
+	        } finally {
+	            try {
+	                if (pstmt != null) {
+	                    pstmt.close();
+	                }
+	                if (dbConnection != null && !dbConnection.isClosed()) {
+	                    dbConnection.close();
+	                }
+
+	            } catch (SQLException ex) {
+	                ex.printStackTrace();
+	            }
+	        }
+	        return listOfOperationalServiceAccountIDsFromDB;
+	    }
+	    
+		// Used in DataValidation Tester
+	    public static ArrayList<String> getListOfServiceAccountIDsForServiceAccountNumbersFromCSVFileToGetIntervalData() {
+
+	        try {
+	        		getDBConnection();
+	            if (dbConnection == null) {
+
+	                System.out.println("Unable to connect to Database");
+
+	            } else {
+
+					// Get Service Account IDs for Service Account Numbers from CSV
+					// Files to get interval data
+
+					String service_Account_Numbers_From_CSV_Files_To_Get_Interval_Data = "'3000630822','3001377745','3001378033','3021417324','3029046122'";
+
+					listOfServiceAccountIDsForServiceAccountNumbersFromCSVFileToGetIntervalData = new ArrayList<String>();
+					sqlQuery = "select service_account_id as serviceAccountId from service_account where utility_service_account_number in ("
+							+ service_Account_Numbers_From_CSV_Files_To_Get_Interval_Data + ")";
+
+					pstmt = dbConnection.prepareStatement(sqlQuery);
+					rs = pstmt.executeQuery();
+					
+					while (rs.next()) {
+						serviceAccountId = rs.getString("serviceAccountId");
+						listOfServiceAccountIDsForServiceAccountNumbersFromCSVFileToGetIntervalData.add(serviceAccountId);
+
+					}
+	            }
+	        } catch (SQLException ex) {
+	            ex.printStackTrace();
+	        } finally {
+	            try {
+	                if (pstmt != null) {
+	                    pstmt.close();
+	                }
+	                if (dbConnection != null && !dbConnection.isClosed()) {
+	                    dbConnection.close();
+	                }
+
+	            } catch (SQLException ex) {
+	                ex.printStackTrace();
+	            }
+	        }
+	        return listOfServiceAccountIDsForServiceAccountNumbersFromCSVFileToGetIntervalData;
+	    }
+	    
+		// Used in DataValidation Tester
+	    public static ArrayList<String> getListOfServiceAccountIDsForServiceAccountNumbersFromCSVFileToGetBillingData() {
+
+	        try {
+	        		getDBConnection();
+	            if (dbConnection == null) {
+
+	                System.out.println("Unable to connect to Database");
+
+	            } else {
+
+					// Get Service Account IDs for Service Account Numbers from CSV
+					// Files to get Billing Data
+
+					String service_Account_Numbers_From_CSV_Files_To_Get_Billing_Data = "'3001323341','3013233596','3023582932','3010610784'";
+
+					listOfServiceAccountIDsForServiceAccountNumbersFromCSVFileToGetBillingData = new ArrayList<String>();
+					sqlQuery = "select service_account_id as serviceAccountId from service_account where utility_service_account_number in ("
+							+ service_Account_Numbers_From_CSV_Files_To_Get_Billing_Data + ")";
+
+					pstmt = dbConnection.prepareStatement(sqlQuery);
+					rs = pstmt.executeQuery();
+					
+					while (rs.next()) {
+						serviceAccountId = rs.getString("serviceAccountId");
+						listOfServiceAccountIDsForServiceAccountNumbersFromCSVFileToGetBillingData.add(serviceAccountId);
+
+					}
+	            }
+	        } catch (SQLException ex) {
+	            ex.printStackTrace();
+	        } finally {
+	            try {
+	                if (pstmt != null) {
+	                    pstmt.close();
+	                }
+	                if (dbConnection != null && !dbConnection.isClosed()) {
+	                    dbConnection.close();
+	                }
+
+	            } catch (SQLException ex) {
+	                ex.printStackTrace();
+	            }
+	        }
+	        return listOfServiceAccountIDsForServiceAccountNumbersFromCSVFileToGetBillingData;
+	    }
+	    
+	    
+		// Used in DataValidationTester
+	    public static String getEndDateForDataValidationTester() {
+
+	    	
+			// Get Start_Date = Current_date
+			calendar = new GregorianCalendar();
+			simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
+
+	    		// Get latest event start date from Genability_Calendar table
+			calendar.add(Calendar.DATE, -50);
+			endDate = simpleDateFormat.format(calendar.getTime());
+
+			return endDate;
+	    }
+
+	    
+		// Used in DataValidation Tester
+	    public static void getDataPointsForDataValidationTester() {
+
+			// Get Start_Date = Current_date
+			calendar = new GregorianCalendar();
+			calendar.add(Calendar.DATE, -1);
+			simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
+			startDate = simpleDateFormat.format(calendar.getTime());
+			// System.out.println(startDate);
+
+			// Get End_Date = 1 day ahead of start date
+			calendar.add(Calendar.DATE, 1);
+			endDate = simpleDateFormat.format(calendar.getTime());
+			// System.out.println(endDate);
+
+			// Get service Account Numbers from Utility API
+			listOfServiceAccountsFromUtilityAPI = new ArrayList<String>();
+			response = given().contentType("application/json").param("access_token", "b58b9cc8822043478dd37fe46c94e321")
+					.when().get("https://utilityapi.com/api/services");
+			jsonArray = new JSONArray(response.asString());
+
+			for (int i = 0; i < jsonArray.length(); i++) {
+				// Replace non-digit like dash, spaces etc with nothing
+				listOfServiceAccountsFromUtilityAPI
+						.add(jsonArray.getJSONObject(i).getString("utility_service_id").replaceAll("\\D+", ""));
+			}
+			
+	        try {
+	        		getDBConnection();
+	            if (dbConnection == null) {
+
+	                System.out.println("Unable to connect to Database");
+
+	            } else {
+
+					// Get latest event start date from Genability_Calendar table
+					calendar.add(Calendar.DATE, -50);
+					endDate = simpleDateFormat.format(calendar.getTime());
+
+					sqlQuery = "select start_time as latest_Genability_Calendar_Event_Start_Date from genability_calendar_date order by start_time desc limit 1";
+
+					pstmt = dbConnection.prepareStatement(sqlQuery);
+					rs = pstmt.executeQuery();
+					
+					while (rs.next()) {
+
+						latestGenabilityCalendarEventStartDate = rs.getDate("latest_Genability_Calendar_Event_Start_Date");
+					}
+					
+					// Get all Service Account Ids that are common between
+					// UtilityAPI and DB
+					// 1) Get all service accounts from service account table in
+					// Database 2) Verify if Service Account Id (from DB) also exist
+					// in Utility API 3) Create new list of Service Accounts that
+					// exists both in DB and UtilityAPI
+
+					listOfServiceAccountIdsThatExistBothInUtilityAPIAndDB = new ArrayList<String>();
+					sqlQuery = "select utility_service_account_number as utility_Service_Account_Number,service_account_id as service_Account_Id from service_account where permit_to_operate is NOT NULL and service_account_id::text not like '9%' order by service_account_id asc";
+
+					pstmt = dbConnection.prepareStatement(sqlQuery);
+					rs = pstmt.executeQuery();
+					
+					while (rs.next()) {
+
+						utilityServiceAccountNumber = rs.getString("utility_Service_Account_Number");
+						serviceAccountId = rs.getString("service_Account_Id");
+
+						if (listOfServiceAccountsFromUtilityAPI.contains(utilityServiceAccountNumber)) {
+
+							listOfServiceAccountIdsThatExistBothInUtilityAPIAndDB.add(serviceAccountId);
+
+						}
+					}
+
+					// Get all Service Account Ids that are common between
+					// UtilityAPI and DB and utility_customer_city in
+					// ('Chino','Irvine') to test weather endpoint AMS-1932
+
+					// 1) Get all service accounts from service account table in
+					// Database 2) Verify if Service Account Id (from DB) also exist
+					// in Utility API 3) Create new list of Service Accounts that
+					// exists both in DB and UtilityAPI
+
+					listOfServiceAccountsThatExistBothInUtilityAPIAndDBWithCityInChinoORIrvine = new ArrayList<String>();
+					sqlQuery = "select utility_service_account_number as utility_Service_Account_Number,service_account_id as service_Account_Id from service_account where utility_customer_city in ('Chino','Irvine') order by service_account_id asc";
+
+					pstmt = dbConnection.prepareStatement(sqlQuery);
+					rs = pstmt.executeQuery();
+					
+					while (rs.next()) {
+
+						utilityServiceAccountNumber = rs.getString("utility_Service_Account_Number");
+						serviceAccountId = rs.getString("service_Account_Id");
+
+						if (listOfServiceAccountsFromUtilityAPI.contains(utilityServiceAccountNumber)) {
+
+							listOfServiceAccountsThatExistBothInUtilityAPIAndDBWithCityInChinoORIrvine
+									.add(serviceAccountId);
+
+						}
+					}
+
+					// Get all Balancing AUthority Ids from Database
+
+					listOfBalancingAuthorityIDsFromDB = new ArrayList<String>();
+					sqlQuery = "select distinct b.balancing_authority_id as balancing_authority_id from balancing_authority b order by b.balancing_authority_id asc";
+
+					pstmt = dbConnection.prepareStatement(sqlQuery);
+					rs = pstmt.executeQuery();
+					
+					while (rs.next()) {
+						balancingAuthorityId = rs.getString("balancing_authority_id");
+						listOfBalancingAuthorityIDsFromDB.add(balancingAuthorityId);
+
+					}
+
+					// Get Operational Service Account IDs from Database
+
+					listOfOperationalServiceAccountIDsFromDB = new ArrayList<String>();
+					sqlQuery = "select service_account_id as operational_Service_Account_Id from service_account where permit_to_operate is not NULL order by service_account_id asc";
+
+					pstmt = dbConnection.prepareStatement(sqlQuery);
+					rs = pstmt.executeQuery();
+					
+					while (rs.next()) {
+						operationalServiceAccountId = rs.getString("operational_Service_Account_Id");
+						listOfOperationalServiceAccountIDsFromDB.add(operationalServiceAccountId);
+
+					}
+
+					// Get Service Account IDs for Service Account Numbers from CSV
+					// Files to get interval data
+
+					String service_Account_Numbers_From_CSV_Files_To_Get_Interval_Data = "'3000630822','3001377745','3001378033','3021417324','3029046122'";
+
+					listOfServiceAccountIDsForServiceAccountNumbersFromCSVFileToGetIntervalData = new ArrayList<String>();
+					sqlQuery = "select service_account_id as serviceAccountId from service_account where utility_service_account_number in ("
+							+ service_Account_Numbers_From_CSV_Files_To_Get_Interval_Data + ")";
+
+					pstmt = dbConnection.prepareStatement(sqlQuery);
+					rs = pstmt.executeQuery();
+					
+					while (rs.next()) {
+						serviceAccountId = rs.getString("serviceAccountId");
+						listOfServiceAccountIDsForServiceAccountNumbersFromCSVFileToGetIntervalData.add(serviceAccountId);
+
+					}
+
+					// Get Service Account IDs for Service Account Numbers from CSV
+					// Files to get Billing Data
+
+					String service_Account_Numbers_From_CSV_Files_To_Get_Billing_Data = "'3001323341','3013233596','3023582932','3010610784'";
+
+					listOfServiceAccountIDsForServiceAccountNumbersFromCSVFileToGetBillingData = new ArrayList<String>();
+					sqlQuery = "select service_account_id as serviceAccountId from service_account where utility_service_account_number in ("
+							+ service_Account_Numbers_From_CSV_Files_To_Get_Billing_Data + ")";
+
+					pstmt = dbConnection.prepareStatement(sqlQuery);
+					rs = pstmt.executeQuery();
+					
+					while (rs.next()) {
+						serviceAccountId = rs.getString("serviceAccountId");
+						listOfServiceAccountIDsForServiceAccountNumbersFromCSVFileToGetBillingData.add(serviceAccountId);
+
+					}
+
+
+	            }
+	        } catch (SQLException ex) {
+	            ex.printStackTrace();
+	        } finally {
+	            try {
+	                if (pstmt != null) {
+	                    pstmt.close();
+	                }
+	                if (dbConnection != null && !dbConnection.isClosed()) {
+	                    dbConnection.close();
+	                }
+
+	            } catch (SQLException ex) {
+	                ex.printStackTrace();
+	            }
+	        }
+	    }
+	    
+	    @Test(priority = 1, enabled = false, groups = { "datavalidation" })
+		public void test()  {
+	    	
+			//TestUtil.getDataPointsForDataValidationTester();
+	    	//System.out.println(TestUtil.listOfServiceAccountsFromUtilityAPI);
+	    	
+	    }
+	    
+	    
 	    
 }
 
