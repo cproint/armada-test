@@ -3,34 +3,22 @@ package com.amsarmada.qa.automation.datavalidation.tests;
 import static io.restassured.RestAssured.given;
 import static org.testng.Assert.fail;
 
-import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.InputStream;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.ResultSet;
+
 import java.sql.SQLException;
-import java.sql.Statement;
-import java.text.DateFormat;
+
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.Calendar;
+
 import java.util.Date;
-import java.util.GregorianCalendar;
+
 import java.util.List;
 import java.util.Locale;
-import java.util.Properties;
-
-import org.apache.log4j.Logger;
-import org.apache.log4j.PropertyConfigurator;
 import org.joda.time.DateTime;
 import org.joda.time.DateTimeZone;
 import org.joda.time.Duration;
 import org.joda.time.Interval;
-import org.joda.time.LocalDate;
 import org.joda.time.chrono.ISOChronology;
 import org.joda.time.format.DateTimeFormat;
 import org.joda.time.format.DateTimeFormatter;
@@ -43,20 +31,13 @@ import org.testng.annotations.Test;
 
 import com.amsarmada.qa.automation.util.TestUtil;
 
-import io.restassured.response.Response;
-
-
-
 public class OperationalServiceAccountsDataValidationTester extends TestUtil {
 
 	SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 
-
-
 	String svcAccountNumber;
 	String svcAccountName;
 	
-
 	String balancingAuthorityId;
 	String market;
 	String node;
@@ -71,7 +52,6 @@ public class OperationalServiceAccountsDataValidationTester extends TestUtil {
 	Interval interval;
 	Duration duration;
 
-
 	int total_Days_Solar_Interval_data_Available;
 	int counter_For_Latest_Data_Exists;
 	int counter_For_Data_Exists_But_Not_Latest;
@@ -84,14 +64,13 @@ public class OperationalServiceAccountsDataValidationTester extends TestUtil {
 		TestUtil.getDataPointsForDataValidationTester();
 	}
 
-	@Test(priority = 1, enabled = false, groups = { "datavalidation" })
+	@Test(priority = 1, enabled = true, groups = { "datavalidation" })
 	public void testForLatestWeatherDataForAllServiceAccounts() throws ParseException {
 
 		counter_For_Latest_Data_Exists = 0;
 		counter_For_Data_Exists_But_Not_Latest = 0;
 		counter_For_No_Data_Exists = 0;
-
-		
+	
 		for (String serviceAccountIdExistsBothInUtilityAPIAndDB : listOfServiceAccountIdsThatExistBothInUtilityAPIAndDB) {
 			
 			response = givenContentTypeAndHeader()
@@ -149,7 +128,7 @@ public class OperationalServiceAccountsDataValidationTester extends TestUtil {
 
 	}
 
-	@Test(priority = 2, enabled = false, groups = { "datavalidation" })
+	@Test(priority = 2, enabled = true, groups = { "datavalidation" })
 	public void testForLatestLMPDataForAllBalancingAuthoritiesAndMarketsAndNodes() throws ParseException {
 
 		DateTimeFormatter formatter = DateTimeFormat.forPattern("yyyy-MM-dd'T'HH:mm:ss.SSSZZ").withLocale(Locale.ROOT)
@@ -255,7 +234,7 @@ public class OperationalServiceAccountsDataValidationTester extends TestUtil {
 
 	}
 
-	@Test(priority = 3, enabled = false, groups = { "datavalidation" })
+	@Test(priority = 3, enabled = true, groups = { "datavalidation" })
 	public void testForSolarIntervalDataForAllServiceAccountsThatExistBothInUtilityAPIAndDB() throws ParseException {
 
 		counter_For_Latest_Data_Exists = 0;
@@ -307,7 +286,7 @@ public class OperationalServiceAccountsDataValidationTester extends TestUtil {
 		}
 	}
 
-	@Test(priority = 4, enabled = false, groups = { "datavalidation" })
+	@Test(priority = 4, enabled = true, groups = { "datavalidation" })
 	public void testForLatestRT5MGreenHouseGasEmissionDataForAllBalancingAuthorities() throws ParseException {
 
 		DateTimeFormatter formatter = DateTimeFormat.forPattern("yyyy-MM-dd'T'HH:mm:ss.SSSZZ").withLocale(Locale.ROOT)
@@ -373,7 +352,7 @@ public class OperationalServiceAccountsDataValidationTester extends TestUtil {
 		}
 	}
 	
-	@Test(priority = 5, enabled = false, groups = { "datavalidation" })
+	@Test(priority = 5, enabled = true, groups = { "datavalidation" })
 	public void testForLatestDAHRGreenHouseGasEmissionDataForAllBalancingAuthorities() throws ParseException {
 
 		DateTimeFormatter formatter = DateTimeFormat.forPattern("yyyy-MM-dd'T'HH:mm:ss.SSSZZ").withLocale(Locale.ROOT)
@@ -441,7 +420,7 @@ public class OperationalServiceAccountsDataValidationTester extends TestUtil {
 	}
 
 
-	@Test(priority = 6, enabled = false, groups = { "datavalidation" })
+	@Test(priority = 6, enabled = true, groups = { "datavalidation" })
 	public void testForLatestUtilityAPIDataForServiceAccountsThatExistBothInUtilityAPIAndDB() {
 
 		// JasonF, Kate and I discussed that a valid test case is that for any
@@ -547,10 +526,9 @@ public class OperationalServiceAccountsDataValidationTester extends TestUtil {
 
 	}
 
-	@Test(priority = 7, enabled = false, groups = { "datavalidation" })
+	@Test(priority = 7, enabled = true, groups = { "datavalidation" })
 	public void testForLatestTelemetriesDataForAllOperatinalGateways() {
 
-		//TODO:Failing org.json.JSONException: JSONObject["LoadMeter.Power"] not found.
 		counter_For_Latest_Data_Exists = 0;
 		counter_For_Data_Exists_But_Not_Latest = 0;
 		counter_For_No_Data_Exists = 0;
@@ -615,7 +593,7 @@ public class OperationalServiceAccountsDataValidationTester extends TestUtil {
 		}
 	}
 
-	@Test(priority = 8, enabled = false, groups = { "datavalidation" })
+	@Test(priority = 8, enabled = true, groups = { "datavalidation" })
 	public void testForLatestUtilityAPIBillsForOperationalServiceAccounts() {
 
 		DateTimeFormatter formatter = DateTimeFormat.forPattern("yyyy-MM-dd'T'HH:mm:ss.SSSZZ").withLocale(Locale.ROOT)
@@ -682,7 +660,7 @@ public class OperationalServiceAccountsDataValidationTester extends TestUtil {
 
 	
 
-	@Test(priority = 9, enabled = false, groups = { "datavalidation" })
+	@Test(priority = 9, enabled = true, groups = { "datavalidation" })
 	public void testForLatestOperationalBillsForOperationalServiceAccounts() {
 
 		DateTimeFormatter formatter = DateTimeFormat.forPattern("yyyy-MM-dd'T'HH:mm:ss.SSSZZ").withLocale(Locale.ROOT)
@@ -749,7 +727,7 @@ public class OperationalServiceAccountsDataValidationTester extends TestUtil {
 	
 	
 	
-	@Test(priority = 10, enabled = false, groups = { "datavalidation" })
+	@Test(priority = 10, enabled = true, groups = { "datavalidation" })
 	public void testForLatestGenabilityData() throws ParseException {
 
 		// latest_Bill_Date
@@ -789,9 +767,9 @@ public class OperationalServiceAccountsDataValidationTester extends TestUtil {
 
 	}
 
-	@Test(priority = 11, enabled = false, groups = { "datavalidation" })
+	@Test(priority = 11, enabled = true, groups = { "datavalidation" })
 	public void testServiceAccountIntervalsForecast() throws Exception {
-		//TODO: Not working for most accounts
+
 		counter_For_Latest_Data_Exists = 0;
 		counter_For_No_Data_Exists = 0;
 		
@@ -818,22 +796,19 @@ public class OperationalServiceAccountsDataValidationTester extends TestUtil {
 		java.time.LocalDate startTime20Days = today.plus(20, ChronoUnit.DAYS);
 		java.time.LocalDate endTime21Days = today.plus(21, ChronoUnit.DAYS);		
 		
-		response = givenContentTypeAndHeader()
+		response = givenContentTypeAndHeader().when()
 				.get(getBaseURI() + "/serviceAccounts/operational");
 		// advanced usage
 		List<Integer> opSAs = response.path("serviceAccountId");
 
 		for (int operational_SA : opSAs) {
 
-			response = givenContentTypeAndHeader().and().param("startTime", startTime20Days.toString())
+			response = given().contentType("application/json").param("startTime", startTime20Days.toString())
 					.param("endTime", endTime21Days.toString()).param("source", "Forecast")
-					.param("tag", "power.pre_battery_grid")
+					.param("tag", "power.pre_battery_grid").when().header("Authorization", getAuthToken())
 					.get(getBaseURI() + "/serviceAccounts/" + operational_SA + "/intervals");
 
-			jsonArray = new JSONArray(response.asString());
-
-			System.out.println("Service Account: " + operational_SA + " response is:  " + response.asString());
-
+			jsonArray = new JSONArray(response.asString());			
 			
 			if (operational_SA != 9999999 && operational_SA != 999999 && operational_SA != 8888889 && operational_SA != 9999998) {
 
@@ -868,7 +843,7 @@ public class OperationalServiceAccountsDataValidationTester extends TestUtil {
 
 	}
 
-	@Test(priority = 12, enabled = false, groups = { "datavalidation" })
+	@Test(priority = 12, enabled = true, groups = { "datavalidation" })
 	public void testForecastDatesInLMP() throws Exception {
 
 		Date max_Start_Time = null;
@@ -956,7 +931,7 @@ public class OperationalServiceAccountsDataValidationTester extends TestUtil {
 
 	}
 
-	@Test(priority = 13, enabled = false, groups = { "datavalidation" })
+	@Test(priority = 13, enabled = true, groups = { "datavalidation" })
 	public void testLatestSchedulesForOperationalGateways() throws Exception {
 
 		counter_For_Latest_Data_Exists = 0;
