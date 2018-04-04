@@ -1,7 +1,11 @@
 package com.amsarmada.qa.automation.cucumber.bdd.testrunners;
 
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 
+import org.apache.log4j.Logger;
+import org.apache.log4j.PropertyConfigurator;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 
@@ -10,6 +14,7 @@ import com.cucumber.listener.Reporter;
 import cucumber.api.CucumberOptions;
 import cucumber.api.testng.AbstractTestNGCucumberTests;
 
+import com.amsarmada.qa.automation.base.TestBase;
 import com.amsarmada.qa.automation.util.TestUtil;
 
 
@@ -23,12 +28,18 @@ import com.amsarmada.qa.automation.util.TestUtil;
 				 //tags = {"~@SmokeTest" , "~@RegressionTest", "~@End2End"}	
 				)
 public class TestNGRunner extends AbstractTestNGCucumberTests {
-		
+	protected static final Logger logger = Logger.getLogger(TestNGRunner.class.getName());
+	
+	public TestNGRunner() throws FileNotFoundException, IOException {
+		String log4jConfPath = System.getProperty("user.dir")+"/src/main/resources/log4j.properties";
+		PropertyConfigurator.configure(log4jConfPath);
+	}
+	
 	@BeforeClass
     public static void setup() 
  	{
 		new TestUtil();
-		System.out.println(TestUtil.getEnvironment());
+		logger.info(TestUtil.getEnvironment());
  	}
 	
 	

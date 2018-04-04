@@ -186,8 +186,8 @@ public class EditUserPageTest extends TestBase{
 		class Local{};
 		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 
-		System.out.println("From UI   "+editUserPage.validateUserPermissionsOnEditUserPage());
-		System.out.println("From Datapoint  "+DataFromRestAPI.getUserPermissionsForTestUserFromRestAPI());
+		logger.info("From UI   "+editUserPage.validateUserPermissionsOnEditUserPage());
+		logger.info("From Datapoint  "+DataFromRestAPI.getUserPermissionsForTestUserFromRestAPI());
 		
 		assertEquals(editUserPage.validateUserPermissionsOnEditUserPage(),
 				DataFromRestAPI.getUserPermissionsForTestUserFromRestAPI());

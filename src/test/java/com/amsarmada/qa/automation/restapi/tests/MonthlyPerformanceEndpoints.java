@@ -27,7 +27,7 @@ public class MonthlyPerformanceEndpoints extends TestUtil{
 		@Test(priority = 3, enabled = true)
 		public void testGetMonthlyPerformanceEndpointByServiceAccountIdAndUtilityId() {
 			
-			System.out.println(getUtilityBillId());
+			logger.info(getUtilityBillId());
 						givenContentTypeAndHeader()
 						.when().get(getBaseURI() + "/monthlyPerformance/serviceAccounts/"+getServiceAccountId()+"/utilityBillId/"+getUtilityBillId())
 						.then().assertThat().statusCode(200).log().all();

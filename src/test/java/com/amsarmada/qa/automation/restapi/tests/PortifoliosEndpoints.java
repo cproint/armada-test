@@ -24,7 +24,7 @@ public class PortifoliosEndpoints extends TestUtil{
 		@Test(priority = 2, enabled = true)
 		public void testGetAllBillsEndpointByServiveAccountIdAndPortfolioId() {	
 			
-			System.out.println(getPortfolioId());
+			logger.info(getPortfolioId());
 					givenContentTypeAndHeader()
 					.when().get(getBaseURI() + "/portfolios/"+getPortfolioId()+"/serviceAccounts/"+getServiceAccountId()+"/bills")
 					.then().assertThat().statusCode(200)
@@ -111,7 +111,7 @@ public class PortifoliosEndpoints extends TestUtil{
 		@Test(priority = 9, enabled = false)
 		public void testGetPortfolioPlotImageEndpointByServiveAccountIdAndPortfolioId() {									
 			
-			System.out.println(getBaseURI() + "/portfolioSitePlot/"+getPortfolioId()+"/"+getServiceAccountId());
+			logger.info(getBaseURI() + "/portfolioSitePlot/"+getPortfolioId()+"/"+getServiceAccountId());
 			givenContentTypeAndHeader()
 			.when().get(getBaseURI() + "/portfolioSitePlot/"+Long.parseLong(getPortfolioId())+"/"+Long.parseLong(getServiceAccountId()))
 			.then().assertThat().statusCode(204);

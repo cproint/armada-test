@@ -140,7 +140,7 @@ public class TestBase extends DriverInit {
         } 
         
         else {
-            System.out.println("*******Unsupported Test Environment*******");
+        		logger.info("*******Unsupported Test Environment*******");
         }
 	}
 	
@@ -179,7 +179,7 @@ public class TestBase extends DriverInit {
 		}
 		catch (UnknownHostException ex)
 		{
-		    System.out.println("Hostname can not be resolved");
+			logger.info("Hostname can not be resolved");
 		}
 		
 		extent = new ExtentReports(System.getProperty("user.dir")+"/test-output/ExtentReport.html", true);

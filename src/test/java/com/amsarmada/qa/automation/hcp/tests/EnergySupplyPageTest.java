@@ -238,8 +238,8 @@ public class EnergySupplyPageTest extends TestBase{
 		// http://stackoverflow.com/questions/12974488/selenium-webdriver-move-mouse-to-point
 		// Energy Supply Page - Time Range for Energy values appears to be incorrect
 		
-System.out.println("From UI   "+energySupplyPage.getDataPointsFromEnergySupplyPage());
-System.out.println("From Datapoint  "+energySupplyPage.getEnergySupplyValuesFromRestAPI());
+		logger.info("From UI   "+energySupplyPage.getDataPointsFromEnergySupplyPage());
+		logger.info("From Datapoint  "+energySupplyPage.getEnergySupplyValuesFromRestAPI());
 
 		/*assertTrue(energySupplyPage.getDataPointsFromEnergySupplyPage()
 				.equalsIgnoreCase(energySupplyPage.getEnergySupplyValuesFromRestAPI()));

@@ -170,7 +170,7 @@ public class TestUtil extends TestBase {
 			webelement.getTagName();
 			exists = true;
 		} catch (NoSuchElementException e) {
-			System.out.println(e.getMessage());
+			logger.info(e.getMessage());
 		}
 
 		webdriver.manage().timeouts().implicitlyWait(1000, TimeUnit.MILLISECONDS);
@@ -275,7 +275,7 @@ public class TestUtil extends TestBase {
 	        return "Connected to "+connection.substring(4, connection.length())+" environment";
 	    }
 	    protected static String getAuthToken() {
-	        //System.out.println("Connected to "+connection.substring(4, connection.length())+" environment");
+	        //logger.info("Connected to "+connection.substring(4, connection.length())+" environment");
 
 	        if (headerValue == null) {
 
@@ -290,7 +290,7 @@ public class TestUtil extends TestBase {
 	            jsonObject = new JSONObject(response.asString());
 
 	            headerValue = jsonObject.getString("token_type") + " " + jsonObject.getString("access_token");
-	            //System.out.println(headerValue);
+	            //logger.info(headerValue);
 	        }
 	        return headerValue;
 	    }
@@ -346,7 +346,7 @@ public class TestUtil extends TestBase {
 	        startDate = simpleDateFormat.format(calendar.getTime());
 
 	        startDate = formatter.parseDateTime(startDate).toString();
-	        //System.out.println(startDate);
+	        //logger.info(startDate);
 	        return startDate;
 
 	    }
@@ -357,7 +357,7 @@ public class TestUtil extends TestBase {
 	        calendar.add(Calendar.DATE, 1);
 	        endDate = simpleDateFormat.format(calendar.getTime());
 	        endDate = formatter.parseDateTime(endDate).toString();
-	        //System.out.println(endDate);
+	        //logger.info(endDate);
 	        return endDate;*/
 	    	
 	        // Get Start_Date = Current_date - 15 days as an example
@@ -371,7 +371,7 @@ public class TestUtil extends TestBase {
 	        endDate = simpleDateFormat.format(calendar.getTime());
 
 	        endDate = formatter.parseDateTime(endDate).toString();
-	        //System.out.println(endDate);
+	        //logger.info(endDate);
 	        return endDate;
 	    }
 	    
@@ -390,7 +390,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -431,7 +431,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -482,7 +482,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -521,7 +521,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -564,7 +564,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -604,7 +604,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -645,7 +645,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -685,7 +685,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -725,7 +725,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -765,7 +765,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -805,7 +805,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -845,7 +845,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -884,7 +884,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -926,7 +926,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -968,7 +968,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1010,7 +1010,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1052,7 +1052,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1093,7 +1093,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1139,7 +1139,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1185,7 +1185,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1230,7 +1230,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1277,7 +1277,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1321,7 +1321,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1363,7 +1363,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1407,7 +1407,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1450,7 +1450,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1494,7 +1494,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1545,7 +1545,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1587,7 +1587,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1629,7 +1629,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1673,7 +1673,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1719,7 +1719,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1774,7 +1774,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1824,7 +1824,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1922,7 +1922,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -1969,7 +1969,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -2024,7 +2024,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -2081,7 +2081,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -2124,7 +2124,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -2167,7 +2167,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -2214,7 +2214,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -2279,12 +2279,12 @@ public class TestUtil extends TestBase {
 			calendar.add(Calendar.DATE, -1);
 			simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
 			startDate = simpleDateFormat.format(calendar.getTime());
-			// System.out.println(startDate);
+			// logger.info(startDate);
 
 			// Get End_Date = 1 day ahead of start date
 			calendar.add(Calendar.DATE, 1);
 			endDate = simpleDateFormat.format(calendar.getTime());
-			// System.out.println(endDate);
+			// logger.info(endDate);
 
 			// Get service Account Numbers from Utility API
 			listOfServiceAccountsFromUtilityAPI = new ArrayList<String>();
@@ -2302,7 +2302,7 @@ public class TestUtil extends TestBase {
 	        		getDBConnection();
 	            if (dbConnection == null) {
 
-	                System.out.println("Unable to connect to Database");
+	                logger.info("Unable to connect to Database");
 
 	            } else {
 
@@ -2460,7 +2460,7 @@ public class TestUtil extends TestBase {
 		public void test()  {
 	    	
 			//TestUtil.getDataPointsForDataValidationTester();
-	    	//System.out.println(TestUtil.listOfServiceAccountsFromUtilityAPI);
+	    	//logger.info(TestUtil.listOfServiceAccountsFromUtilityAPI);
 	    	
 	    }
 	    

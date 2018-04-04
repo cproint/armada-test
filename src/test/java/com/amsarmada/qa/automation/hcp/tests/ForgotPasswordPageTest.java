@@ -83,7 +83,7 @@ public class ForgotPasswordPageTest extends TestBase{
 		class Local{};
 		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 		forgotPasswordPage.clickResetButtonWithResetEmail();
-		System.out.println("getEmailSentConfirmationMessage: "+ forgotPasswordPage.getEmailSentConfirmationMessage());
+		logger.info("getEmailSentConfirmationMessage: "+ forgotPasswordPage.getEmailSentConfirmationMessage());
 		assertEquals(forgotPasswordPage.getErrorMessageWithEmptyResetEmail(), "");
 		//TODO: How to verify message 'Email Sent' that only appears for few seconds
 		//https://stackoverflow.com/questions/34890395/selenium-wait-for-element-to-appear-and-dissapear

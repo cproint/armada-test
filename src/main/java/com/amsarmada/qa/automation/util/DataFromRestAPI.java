@@ -1,6 +1,9 @@
 package com.amsarmada.qa.automation.util;
 
 
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.text.DateFormat;
@@ -13,9 +16,11 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.Properties;
 import java.util.Random;
 
 import org.apache.log4j.Logger;
+import org.apache.log4j.PropertyConfigurator;
 import org.joda.time.DateTime;
 import org.joda.time.DateTimeZone;
 import org.joda.time.LocalTime;
@@ -25,17 +30,19 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.testng.annotations.Test;
 
+import com.amsarmada.qa.automation.base.TestBase;
+
 import io.restassured.RestAssured;
 import io.restassured.parsing.Parser;
 
 public class DataFromRestAPI extends TestUtil {
 
+	protected static final Logger logger = Logger.getLogger(DataFromRestAPI.class.getName());
+
 
 	static String baseURI;
 	static String serviceAccountId;
 	static String testUserId;
-
-	Logger logger;
 
 	static String startTime;
 	static String endTime;
@@ -50,13 +57,19 @@ public class DataFromRestAPI extends TestUtil {
 
 	String environment;
 	
+	
+	public DataFromRestAPI() {
+			String log4jConfPath = System.getProperty("user.dir")+"/src/main/resources/log4j.properties";
+			PropertyConfigurator.configure(log4jConfPath);
+	}
+	
     public static String getServiceAccountId() {
 
         try {
         		getDBConnection();
             if (dbConnection == null) {
 
-                System.out.println("Unable to connect to Database");
+                logger.info("Unable to connect to Database");
 
             } else {
 
@@ -97,7 +110,7 @@ public class DataFromRestAPI extends TestUtil {
         		getDBConnection();
             if (dbConnection == null) {
 
-                System.out.println("Unable to connect to Database");
+                logger.info("Unable to connect to Database");
 
             } else {
 
@@ -137,7 +150,7 @@ public class DataFromRestAPI extends TestUtil {
         		getDBConnection();
             if (dbConnection == null) {
 
-                System.out.println("Unable to connect to Database");
+                logger.info("Unable to connect to Database");
 
             } else {
 
@@ -376,14 +389,14 @@ public class DataFromRestAPI extends TestUtil {
 				.params("startTime", startTime).params("endTime", endTime).params("source", source)
 				.params("tag", tag1).params("tag", tag2).get(getBaseURI() + "/serviceAccounts/" + getServiceAccountId() + "/intervals");
 
-		System.out.println(startTime +" "+ endTime);
+		logger.info(startTime +" "+ endTime);
 		
 		jsonArray = new JSONArray(response.asString());
 
 		Double dayAheadPrice = jsonArray.getJSONObject(0).getJSONObject("values").getDouble("price.dayahead");
 		//Double realTimePrice = jsonArray.getJSONObject(0).getJSONObject("values").getDouble("price.realtime");
 		
-		//System.out.println("realTimePrice   "+ realTimePrice );
+		//logger.info("realTimePrice   "+ realTimePrice );
 		// df = new DecimalFormat("###.#");
 
 		return "$" + new BigDecimal(dayAheadPrice).setScale(3, BigDecimal.ROUND_HALF_UP) + " / kWh" ;
@@ -462,7 +475,7 @@ public class DataFromRestAPI extends TestUtil {
 				.get(getBaseURI() + "/serviceAccounts/" + getServiceAccountId() + "/intervals");
 		
 		jsonArray = new JSONArray(response.asString());
-		System.out.println("Response: " + response.asString());
+		logger.info("Response: " + response.asString());
 
 		// TODO: Replace getJSONObject(1) to getJSONObject(0). AMS-3460
 
@@ -666,7 +679,7 @@ public class DataFromRestAPI extends TestUtil {
 		DateTime parsedIntervalEndDate = DateTime.parse(endTime);
 		// 		3. Use print() method to print datetime in new format
 		
-		//System.out.println("For SA "+operational_SA + " " +dtf.print(parsedIntervalStartDate) + " "+ dtf.print(parsedIntervalEndDate));
+		//logger.info("For SA "+operational_SA + " " +dtf.print(parsedIntervalStartDate) + " "+ dtf.print(parsedIntervalEndDate));
 		dates.add(parsedIntervalStartDate);
 		dates.add(parsedIntervalEndDate);
 		  
@@ -927,7 +940,7 @@ public class DataFromRestAPI extends TestUtil {
 		DateTime parsedIntervalEndDate = DateTime.parse(endTime);
 		// 		3. Use print() method to print datetime in new format
 		
-		//System.out.println("For SA "+operational_SA + " " +dtf.print(parsedIntervalStartDate) + " "+ dtf.print(parsedIntervalEndDate));
+		//logger.info("For SA "+operational_SA + " " +dtf.print(parsedIntervalStartDate) + " "+ dtf.print(parsedIntervalEndDate));
 		dates.add(parsedIntervalStartDate);
 		dates.add(parsedIntervalEndDate);
 		  
@@ -1173,14 +1186,14 @@ public class DataFromRestAPI extends TestUtil {
 		
 		jsonArray = new JSONArray(response.asString());
 		
-		System.out.println(response.asString());
-		System.out.println(startTime);
-		System.out.println(endTime);
+		logger.info(response.asString());
+		logger.info(startTime);
+		logger.info(endTime);
 
 		Double realTimePrice = jsonArray.getJSONObject(0).getJSONObject("values").getDouble("price.realtime");
 		//Double dayAheadPrice = jsonArray.getJSONObject(0).getJSONObject("values").getDouble("price.dayahead");
 
-		//System.out.println("realTimePrice   "+ realTimePrice );
+		//logger.info("realTimePrice   "+ realTimePrice );
 		// df = new DecimalFormat("###.#");
 
 		return "$" + new BigDecimal(realTimePrice).setScale(3, BigDecimal.ROUND_HALF_UP) + " / kWh"; // + " "+"$" + new BigDecimal(dayAheadPrice).setScale(3, BigDecimal.ROUND_HALF_UP) + " / kWh";
@@ -1266,10 +1279,10 @@ public class DataFromRestAPI extends TestUtil {
 				.params("tag", tag2)
 				.get(getBaseURI()  + "/serviceAccounts/" + getServiceAccountId() + "/intervals");
 		
-		//System.out.println("Energy Supply Chart: Start Time: "+startTime);
-		//System.out.println("Energy Supply Chart: End Time:"+ endTime);
+		//logger.info("Energy Supply Chart: Start Time: "+startTime);
+		//logger.info("Energy Supply Chart: End Time:"+ endTime);
 		
-		System.out.println(response.asString());
+		logger.info(response.asString());
 
 		jsonArray = new JSONArray(response.asString());
 
@@ -1398,7 +1411,7 @@ public class DataFromRestAPI extends TestUtil {
 		DateTime parsedIntervalEndDate = DateTime.parse(endTime);
 		// 		3. Use print() method to print datetime in new format
 		
-		//System.out.println("For SA "+operational_SA + " " +dtf.print(parsedIntervalStartDate) + " "+ dtf.print(parsedIntervalEndDate));
+		//logger.info("For SA "+operational_SA + " " +dtf.print(parsedIntervalStartDate) + " "+ dtf.print(parsedIntervalEndDate));
 		dates.add(parsedIntervalStartDate);
 		dates.add(parsedIntervalEndDate);
 		  
@@ -1659,7 +1672,7 @@ public class DataFromRestAPI extends TestUtil {
 			// Convert Joda DateTime to UTC
 			DateTime convertedDate = dateTime.toDateTime(DateTimeZone.UTC);
 
-			System.out.println("Converted date: " +
+			logger.info("Converted date: " +
 			convertedDate.toString());
 
 		} catch (ParseException pe) {
@@ -1674,13 +1687,13 @@ public class DataFromRestAPI extends TestUtil {
 		 * = Calendar.getInstance(); cal.setTime(d); cal.add(Calendar.MINUTE,
 		 * 1); String newTime = df.format(cal.getTime());
 		 * 
-		 * System.out.println(newTime);
+		 * logger.info(newTime);
 		 */
 
 		DateTimeFormatter formatter = DateTimeFormat.forPattern("h:mm a");
 		LocalTime time = formatter.parseLocalTime("5:21 PM");
 		time = time.plusMinutes(1);
-		// System.out.println(formatter.print(time));
+		// logger.info(formatter.print(time));
 
 	}
 
@@ -1689,7 +1702,7 @@ public class DataFromRestAPI extends TestUtil {
 		BigDecimal bd = new BigDecimal(717.8);
 		bd = bd.setScale(0, BigDecimal.ROUND_HALF_UP);
 
-		System.out.println(bd);
+		logger.info(bd);
 
 	}
 
@@ -1699,22 +1712,22 @@ public class DataFromRestAPI extends TestUtil {
 
 		String[] startTime = dateRange.split("-");
 		
-		System.out.println(startTime);
+		logger.info(startTime);
 
 	}
 
 	public static void testRandomNumGenerator() throws ParseException {
 
 		Random rand = new Random();
-		System.out.println(rand.nextInt());
+		logger.info(rand.nextInt());
 
 	}
 
 	@Test(priority = 1, enabled = true)
 	public void testData() throws Exception {
 		
-		//System.out.println(getUserDetailsOnProfilePageFromRestAPI());
-		//System.out.println(getTotalBillForAllOperationalServiceAccountsFromRestAPI());		
+		//logger.info(getUserDetailsOnProfilePageFromRestAPI());
+		//logger.info(getTotalBillForAllOperationalServiceAccountsFromRestAPI());		
 
 	}
 

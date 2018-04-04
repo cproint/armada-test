@@ -1,19 +1,28 @@
 package com.amsarmada.qa.automation.base;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+
+import org.apache.log4j.Logger;
+import org.apache.log4j.PropertyConfigurator;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 
 public class DriverInit {
-	
+
+	protected static final Logger logger = Logger.getLogger(DriverInit.class.getName());
+
 	private static DriverInit instanceDriver = null;
 	private static WebDriver driver;
 	
 	static FirefoxOptions options = new FirefoxOptions();
 
 	@SuppressWarnings("unused")
-	private void DriverInt(){
-		
+	private void DriverInt() {
+		String log4jConfPath = System.getProperty("user.dir")+"/src/main/resources/log4j.properties";
+		PropertyConfigurator.configure(log4jConfPath);
 	}
 	
 	public static DriverInit getInstance(){
@@ -35,7 +44,7 @@ public class DriverInit {
 			driver = new FirefoxDriver(options); //works with Selenium 3.8.1 but not with 3.11.0
 
 		} else {
-			System.out.println("Unknown Browser: "+ browser);
+			logger.info("Unknown Browser: "+ browser);
 		}
 		
 		

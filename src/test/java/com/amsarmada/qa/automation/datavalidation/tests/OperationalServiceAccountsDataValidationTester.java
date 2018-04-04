@@ -734,7 +734,7 @@ public class OperationalServiceAccountsDataValidationTester extends TestUtil {
 		// simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
 		// startDate =
 		// simpleDateFormat.format(latestGenabilityCalendarEventStartDate);
-		// System.out.println(latestGenabilityCalendarEventStartDate);
+		// logger.info(latestGenabilityCalendarEventStartDate);
 
 		// As of 04/2018, the latest Genability Calendar Event StartDate(genability_calendar_date.starttime) is
 		// 2218-10-29. Hence, it is assumed that future event dates should be
@@ -818,12 +818,12 @@ public class OperationalServiceAccountsDataValidationTester extends TestUtil {
 							.getInt("power.pre_battery_grid");
 					counter_For_Latest_Data_Exists++;
 					
-					System.out.println("For Operaional ServiceAccount " + operational_SA + " , the power.pre_battery_grid value is: " + foreCastValue);
+					logger.info("For Operaional ServiceAccount " + operational_SA + " , the power.pre_battery_grid value is: " + foreCastValue);
 					
 					 
 				} catch (Exception e) {
 					counter_For_No_Data_Exists++;
-					System.out.println(e.getMessage() + " for Operaional ServiceAccount " + operational_SA);
+					logger.info(e.getMessage() + " for Operaional ServiceAccount " + operational_SA);
 					continue; // continue even after exception
 
 				}
