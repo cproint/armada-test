@@ -193,7 +193,7 @@ public class UserManagementPage extends TestBase {
 	public EditUserPage clickEditUserLink() {
 
 		editLink.click();
-		TestUtil.waitForElement(saveUserButton);
+		TestUtil.explicitWaitForElement(saveUserButton);
 		return new EditUserPage();
 
 	}
@@ -202,7 +202,7 @@ public class UserManagementPage extends TestBase {
 	public AddUserPage clickAddUserLink() {
 
 		addUserLink.click();
-		TestUtil.waitForElement(createUserButton);
+		TestUtil.explicitWaitForElement(createUserButton);
 		return new AddUserPage();
 
 	}

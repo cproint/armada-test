@@ -238,7 +238,7 @@ public class EditUserPage extends TestBase{
 		userTitleTextBox.clear();
 		userTitleTextBox.sendKeys(originalUserTitle);
 		saveUserButton.click();
-		TestUtil.waitForElement(successMessageSaveUserButton);
+		TestUtil.explicitWaitForElement(successMessageSaveUserButton);
 
 		// return successMessageSaveUserButton.getText();
 	}
@@ -248,7 +248,7 @@ public class EditUserPage extends TestBase{
 		userNameTextBox.clear();
 		userNameTextBox.sendKeys(""); // TODO: Not working. It is  typing what is already there
 		saveUserButton.click();
-		TestUtil.waitForElement(failureMessageSaveUserButton);
+		TestUtil.explicitWaitForElement(failureMessageSaveUserButton);
 
 	}
 
@@ -257,7 +257,7 @@ public class EditUserPage extends TestBase{
 		userTitleTextBox.clear();
 		userTitleTextBox.sendKeys("");
 		saveUserButton.click();
-		TestUtil.waitForElement(failureMessageSaveUserButton);
+		TestUtil.explicitWaitForElement(failureMessageSaveUserButton);
 
 		return failureMessageSaveUserButton.getText();
 	}
@@ -268,27 +268,27 @@ public class EditUserPage extends TestBase{
 		userTitleTextBox.clear();
 		userTitleTextBox.sendKeys(originalUserTitle);
 		saveUserButton.click();
-		TestUtil.waitForElement(successMessageSaveUserButton);
+		TestUtil.explicitWaitForElement(successMessageSaveUserButton);
 	}
 	
 	public void clickPasswordResetButton() {
 		passwordResetButton.click();
-		TestUtil.waitForElement(cancelButtonForPasswordResetOrActivateOrDeactivateButtons);
+		TestUtil.explicitWaitForElement(cancelButtonForPasswordResetOrActivateOrDeactivateButtons);
 		assertTrue(passwordResetConfirmationMessage.getText().equalsIgnoreCase("Are you sure you wish to reset Test User's password?"));
 		cancelButtonForPasswordResetOrActivateOrDeactivateButtons.click();
 		passwordResetButton.click();
 		//TODO: userNameTextBoxIsDisplayed.getText() not working
 		assertTrue(passwordResetConfirmationMessage.getText().equalsIgnoreCase("Are you sure you wish to reset Test User's password?"));
 		passwordResetOrActivateOrDeactivateButtonOnModalWindow.click();
-		TestUtil.waitForElement(cancelButtonForPasswordResetOrActivateOrDeactivateButtons);
+		TestUtil.explicitWaitForElement(cancelButtonForPasswordResetOrActivateOrDeactivateButtons);
 	}
 
 	public void userActivattionAndDeactivation() {
 		activateOrDeactivateButton.click();
-		TestUtil.waitForElement(cancelButtonForPasswordResetOrActivateOrDeactivateButtons);
+		TestUtil.explicitWaitForElement(cancelButtonForPasswordResetOrActivateOrDeactivateButtons);
 		assertTrue(userActivateOrDeactivateConfirmationMessage.getText().equalsIgnoreCase("Are you sure you wish to deactivate this user?") || userActivateOrDeactivateConfirmationMessage.getText().equalsIgnoreCase("Are you sure you wish to activate this user?"));
 		cancelButtonForPasswordResetOrActivateOrDeactivateButtons.click();
-		TestUtil.waitForElement(cancelButtonForPasswordResetOrActivateOrDeactivateButtons);
+		TestUtil.explicitWaitForElement(cancelButtonForPasswordResetOrActivateOrDeactivateButtons);
 
 	}
 
@@ -345,14 +345,14 @@ public class EditUserPage extends TestBase{
 	public void clickBrowserBackButtonOEditUserPage() {
 
 		driver.navigate().back();
-		TestUtil.waitForElement(addUserLink);
+		TestUtil.explicitWaitForElement(addUserLink);
 
 		}
 	
 	public LogoutPage EditUser() {
 
 		logoutLink.click();
-		TestUtil.waitForElement(loginButton);
+		TestUtil.explicitWaitForElement(loginButton);
 		return new LogoutPage();
 
 	}

@@ -94,7 +94,7 @@ public class HomePage extends TestBase{
 	public RealTimeBatteryChargePage clickRealTimeDataPageLink(){
 		
 		realTimeDataPageLink.click();
-		TestUtil.waitForElement(energyUsageChart);
+		TestUtil.explicitWaitForElement(energyUsageChart);
 		return new RealTimeBatteryChargePage();
 	}
 	

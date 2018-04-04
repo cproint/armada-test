@@ -75,7 +75,7 @@ public class LoginPageTest extends TestBase {
 	//@Test(priority = 1, retryAnalyzer = com.amsarmada.qa.automation.retryanalyzer.RetryAnalyzer.class)
 	@Test(priority = 1, groups = {"sanity"}, enabled = true)
 	public void verifyLoginPageTitle() {
-		// TODO: Tried with this.getClass().getEnclosingMethod().getName()... Not working...shows NP Exception  
+		// Tried with this.getClass().getEnclosingMethod().getName()... Not working...shows NP Exception  
 		class Local{};
 		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 		assertEquals("Advanced Microgrid Solutions",loginPage.verifyLoginPageTitle(),"Login Page Title Not Matched");

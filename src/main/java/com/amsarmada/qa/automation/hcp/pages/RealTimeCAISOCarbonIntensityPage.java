@@ -81,9 +81,9 @@ public class RealTimeCAISOCarbonIntensityPage extends TestBase {
 	public void selectCAISOCarbonIntensityDropDownMenuItem() {
 
 		dropDownArrowForBatteryChargeAndMarketPriceAndCAISOCharts.click();
-		TestUtil.waitForElement(caisoCarbonIntensityDropDownListItem);
+		TestUtil.explicitWaitForElement(caisoCarbonIntensityDropDownListItem);
 		caisoCarbonIntensityDropDownListItem.click();
-		TestUtil.waitForElement(caisoChartHeading);
+		TestUtil.explicitWaitForElement(caisoChartHeading);
 
 	}
 	

@@ -118,9 +118,9 @@ public class RealTimeMarketPricePage extends TestBase {
 	public void selectMarketPriceDropDownMenuItem() throws InterruptedException, AWTException {
 
 		dropDownArrowForBatteryChargeAndMarketPriceAndCAISOCharts.click();
-		TestUtil.waitForElement(marketPriceDropDownListItem);
+		TestUtil.explicitWaitForElement(marketPriceDropDownListItem);
 		marketPriceDropDownListItem.click();
-		TestUtil.waitForElement(lmpChartHeading);
+		TestUtil.explicitWaitForElement(lmpChartHeading);
 		Thread.sleep(5000);
 		
 		coordinates = driver.findElement(By.cssSelector(".statbox__stacked--bottom > ul > li:nth-of-type(1)> .legend__item > .legend__label")).getLocation();

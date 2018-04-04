@@ -161,7 +161,7 @@ public class ProfilePage extends TestBase {
 	public LogoutPage clickLogoutLink(){
 		
 		logoutTab.click();
-		TestUtil.waitForElement(loginForm);
+		TestUtil.explicitWaitForElement(loginForm);
 		return new LogoutPage();
 	}
 

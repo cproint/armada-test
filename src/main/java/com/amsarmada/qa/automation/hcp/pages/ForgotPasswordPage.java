@@ -6,6 +6,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
 import com.amsarmada.qa.automation.base.TestBase;
+import com.amsarmada.qa.automation.util.TestUtil;
 
 /**
  * @author mtulugu
@@ -32,6 +33,10 @@ public class ForgotPasswordPage extends TestBase{
 	@FindBy(css = ".mt2.typ--error")
 	@CacheLookup
 	private WebElement errorMessageWithEmptyResetEmail;
+	
+	@FindBy(css = "div.mt2:nth-of-type(2)")
+	@CacheLookup
+	private WebElement emailSentConfirmationMessage;
 	
 	public ForgotPasswordPage(){
 		PageFactory.initElements(driver, this);
@@ -73,6 +78,11 @@ public class ForgotPasswordPage extends TestBase{
 	
 	public String getErrorMessageWithEmptyResetEmail() {
 		return errorMessageWithEmptyResetEmail.getText();
+	}
+	
+	public String getEmailSentConfirmationMessage() {
+		TestUtil.fluentWaitForElement(emailSentConfirmationMessage);
+		return emailSentConfirmationMessage.getText();
 	}
 	
 	public void clickResetButtonWithNoResetEmail() {

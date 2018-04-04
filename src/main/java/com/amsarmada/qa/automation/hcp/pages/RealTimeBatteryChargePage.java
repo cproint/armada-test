@@ -385,9 +385,9 @@ public class RealTimeBatteryChargePage extends TestBase {
 	public void selectBatteryChargeDropDownMenuItem() {
 
 		dropDownArrowForBatteryChargeAndMarketPriceAndCAISOCharts.click();
-		TestUtil.waitForElement(batteryChargeDropDownListItem);
+		TestUtil.explicitWaitForElement(batteryChargeDropDownListItem);
 		batteryChargeDropDownListItem.click();
-		TestUtil.waitForElement(batteryChargeChartTitle);
+		TestUtil.explicitWaitForElement(batteryChargeChartTitle);
 	}
 
 
@@ -395,7 +395,7 @@ public class RealTimeBatteryChargePage extends TestBase {
 	public TrendsPage clickTrendsTab() throws InterruptedException {
 
 		trendsTab.click();
-		TestUtil.waitForElement(trendsChartTitleIsDisplayed);
+		TestUtil.explicitWaitForElement(trendsChartTitleIsDisplayed);
 		return PageFactory.initElements(driver, TrendsPage.class);
 	}
 

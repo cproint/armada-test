@@ -10,7 +10,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
@@ -39,6 +38,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Action;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.FluentWait;
+import org.openqa.selenium.support.ui.Wait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.Test;
 
@@ -208,7 +209,7 @@ public class TestUtil extends TestBase {
 		
 		
 
-		public void implicitWait() {
+		public void implicitWaitForElement() {
 			try {
 
 				driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
@@ -218,7 +219,30 @@ public class TestUtil extends TestBase {
 
 		}
 
+		public static void fluentWaitForElement(WebElement element) {
+			
+			try {
 
+				Wait<WebDriver> wait = new FluentWait<WebDriver>(driver)
+						   .withTimeout(10, TimeUnit.SECONDS)
+						   .pollingEvery(10, TimeUnit.MILLISECONDS)
+							.ignoring(NoSuchElementException.class);
+				
+						wait.until(ExpectedConditions.visibilityOf(element));
+						logger.info("Element found: " + element);
+						
+						} catch (Exception e) {
+							logger.info("Element not found: " + element);
+			}
+
+		}
+
+		//This is Explicit wait using WebElement (Used in Page Object Model)
+		public static void explicitWaitForElement(WebElement element) {
+			element = (new WebDriverWait(driver, 10)).until(ExpectedConditions.visibilityOf(element));
+
+		}
+		
 		public void moveMouse() {
 
 			Actions builder = new Actions(driver);
@@ -226,12 +250,7 @@ public class TestUtil extends TestBase {
 			moveMouseOver.perform();
 		}
 		
-		//This is Explicit wait using WebElement (Used in Page Object Model)
-		public static void waitForElement(WebElement element) {
-			element = (new WebDriverWait(driver, 10)).until(ExpectedConditions.visibilityOf(element));
 
-		}
-		
 	// End - These are Selenium UI based utility methods
 	
 	   public static String getServiceAccountNumber() {
