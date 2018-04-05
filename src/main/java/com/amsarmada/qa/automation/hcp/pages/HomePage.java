@@ -35,28 +35,32 @@ public class HomePage extends TestBase{
 	private WebElement energySupplyPageLink;
 	
 	@FindBy(css = ".chart__stacked--top > .chart")
+	@CacheLookup
 	private WebElement energyUsageChart;
 
 	@FindBy(css = "div.header__nav > div > .dropdown--header")
+	@CacheLookup
 	private WebElement dropDownArrowForAllSites;
 
 	@FindBy(css = "div.header__right > div > .dropdown--header--right")
+	@CacheLookup
 	private WebElement dropDownArrowForLogout;
 	
 	@FindBy(css = "div.header__right > div > .dropdown--header--right")
+	@CacheLookup
 	private WebElement dropDownArrowForProfilePage;
 	
 	@FindBy(css = "li.dropdown__item:nth-child(1)")
+	@CacheLookup
 	private WebElement allSitesDropdownListItem;
 	
 	@FindBy(css = "li.dropdown__item:nth-of-type(1)")
+	@CacheLookup
 	private WebElement settingsMenuItem;
 	
 	@FindBy(css = "li.dropdown__item:nth-of-type(2)")
+	@CacheLookup
 	private WebElement logoutMenuItem;
-	
-	
-	
 	
 	public HomePage(){
 		PageFactory.initElements(driver, this);
@@ -83,8 +87,7 @@ public class HomePage extends TestBase{
 	public boolean isEnergySupplyPageLinkDisplayed(){
 		return energySupplyPageLink.isDisplayed();
 	}
-	
-	
+		
 	public OverviewPage clickOverviewPageLink(){
 	
 		overviewPageLink.click();
@@ -138,6 +141,3 @@ public class HomePage extends TestBase{
 	}
 	
 }
-
-
-

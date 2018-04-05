@@ -1,8 +1,6 @@
 package com.amsarmada.qa.automation.cucumber.bdd.testrunners;
 
 import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.IOException;
 
 import org.apache.log4j.Logger;
 import org.apache.log4j.PropertyConfigurator;
@@ -17,7 +15,6 @@ import cucumber.api.testng.AbstractTestNGCucumberTests;
 import com.amsarmada.qa.automation.base.TestBase;
 import com.amsarmada.qa.automation.util.TestUtil;
 
-
 @CucumberOptions(features = {"src/test/java/com/amsarmada/qa/automation/cucumber/bdd/features/"},		//specify Features folder where all feature files exist
 				glue={"com.amsarmada.qa.automation.cucumber.bdd.stepdefinitions"},	//specify package name where where all StepDefinition files exist
 				// plugin = {"pretty:STDOUT","html:test-output", "json:json_output/cucumber.json", "junit:junit_xml/cucumber.xml",
@@ -30,7 +27,7 @@ import com.amsarmada.qa.automation.util.TestUtil;
 public class TestNGRunner extends AbstractTestNGCucumberTests {
 	protected static final Logger logger = Logger.getLogger(TestNGRunner.class.getName());
 	
-	public TestNGRunner() throws FileNotFoundException, IOException {
+	public TestNGRunner() {
 		String log4jConfPath = System.getProperty("user.dir")+"/src/main/resources/log4j.properties";
 		PropertyConfigurator.configure(log4jConfPath);
 	}

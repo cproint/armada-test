@@ -1,9 +1,5 @@
 package com.amsarmada.qa.automation.util;
 
-
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.text.DateFormat;
@@ -16,7 +12,6 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-import java.util.Properties;
 import java.util.Random;
 
 import org.apache.log4j.Logger;
@@ -29,8 +24,6 @@ import org.joda.time.format.DateTimeFormatter;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.testng.annotations.Test;
-
-import com.amsarmada.qa.automation.base.TestBase;
 
 import io.restassured.RestAssured;
 import io.restassured.parsing.Parser;

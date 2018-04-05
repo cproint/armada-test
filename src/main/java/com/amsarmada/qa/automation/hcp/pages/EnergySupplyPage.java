@@ -397,7 +397,7 @@ public class EnergySupplyPage extends TestBase {
 		TimeFromUI = formatter.print(time);
 		startTimeFromUI = dateDisplays.getText().trim() + " " + TimeFromUI.trim();
 
-		System.out.println("StartTime From UI: "+ startTimeFromUI);
+		logger.info("StartTime From UI: "+ startTimeFromUI);
 		
 		// startTimeFromUI = dateDisplays.getText().trim() + " " +
 		// timeDisplays.getText().trim();
@@ -427,7 +427,7 @@ public class EnergySupplyPage extends TestBase {
 
 		TimeFromUI = formatter.print(time);
 		endTimeFromUI = dateDisplays.getText().trim() + " " + TimeFromUI;
-		System.out.println("EndTime From UI: "+ endTimeFromUI);
+		logger.info("EndTime From UI: "+ endTimeFromUI);
 
 		dfIn = new SimpleDateFormat("MM/dd/yy hh:mm aa");
 
