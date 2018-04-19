@@ -170,7 +170,7 @@ public class EditUserPageTest extends TestBase{
 		class Local{};
 		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());
 
-		editUserPage.clickSaveUserButtonWithValidUserNameAndUserTitle(); // TODO - Validation. For some reason Selenium is not capturing "User si Saved message"
+		editUserPage.clickSaveUserButtonWithValidUserNameAndUserTitle(); // TODO - Validation. For some reason Selenium is not capturing "User is Saved message"
 	}	
 	
 	@Test(priority = 17, groups = {"sanity"}, enabled = true)

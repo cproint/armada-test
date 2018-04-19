@@ -245,7 +245,7 @@ public class EnergySupplyPageTest extends TestBase{
 				.equalsIgnoreCase(energySupplyPage.getEnergySupplyValuesFromRestAPI()));
 */
 
-//TODO: Ask Jason Fry why the endpoint is not returning 
+//TODO: Ask Jason Fry why the endpoint is not returning correct values but Swagger does
 	}
 
 	

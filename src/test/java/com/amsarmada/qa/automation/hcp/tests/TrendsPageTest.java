@@ -6,7 +6,6 @@ import java.io.IOException;
 import java.text.ParseException;
 
 import org.testng.ITestResult;
-import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeMethod;
@@ -146,7 +145,5 @@ public class TrendsPageTest extends TestBase{
 		takeScreenshotOnTestFailure(result);
 		driver.quit();	
 	}
-	
-	
 
 }
