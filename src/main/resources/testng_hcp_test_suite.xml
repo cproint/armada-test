@@ -21,7 +21,7 @@
 	         <class name="com.amsarmada.qa.automation.hcp.tests.LoginPageTest"> </class>
 	    </classes>
 	</test>
-	
+<!--	
 	<test name="HCP Automation - ForgotPasswordPageTests" parallel="methods">
 	    <classes>
 	         <class name="com.amsarmada.qa.automation.hcp.tests.ForgotPasswordPageTest"> </class>
@@ -39,7 +39,7 @@
 	         <class name="com.amsarmada.qa.automation.hcp.tests.OverviewPageTest"> </class>
 	    </classes>
 	</test>
-<!--		
+	
 	<test name="HCP Automation - RealTimeBatteryChargePageTests" parallel="methods">
 	    <classes>
 	         <class name="com.amsarmada.qa.automation.hcp.tests.RealTimeBatteryChargePageTest"> </class>
@@ -116,5 +116,5 @@
 	         <class name="com.amsarmada.qa.automation.hcp.tests.LogoutPageTest"> </class>
 	    </classes>
 	</test>
- -->
+ 	-->
 </suite>
