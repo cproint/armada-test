@@ -67,3 +67,23 @@ Tech Stack: Java 8, TestNG/JUnit, Cucumber, Gherkin, RestAssured Framework, Exte
 5) Every Test Class can be run by right click either JUnitRunner.java or TestNGRunner.java located under com.amsarmada.qa.automation.cucumber.bdd.testrunners
 
 6) Every Test Run creates an Extent Test Report file "ExtentReport.html" located under test-output folder
+
+*E. Data Validation Tests:* 
+
+Tech Stack: Java 8, TestNG, RestAssured Framework, log4j, Maven 
+
+1) The goal of Datavalidation Tests are to make sure armada database always contains data from third party.
+    * Latest Weather Data For All Operational ServiceAccounts
+    * Latest LMP Data For All BalancingAuthorities/Markets/Nodes
+    * Solar Interval Data For All Operational ServiceAccounts
+    * Latest RT5M GreenHouse Gas Emission Data For All Balancing Authorities
+    * Latest DAHR GreenHouse Gas Emission Data For All Balancing Authorities
+    * Latest UtilityAPI Data For All Operational ServiceAccounts
+    * Latest Telemetries Data For All Operatinal Gateways
+    * Latest UtilityAPI Bills For All Operational ServiceAccounts
+    * Latest Operational Bills For All Operational ServiceAccounts
+    * Latest Genability Data
+    * Service Account Intervals Forecast Data
+    * Forecast Dates In LMP
+    * Latest Schedules For Operational Gateways
+
