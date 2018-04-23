@@ -261,6 +261,8 @@ the unit tests of an application. It generates reports in two different file for
     			</includes>		-->
     			<suiteXmlFiles>
 		    		<suiteXmlFile>src/main/resources/testng_hcp_test_suite.xml</suiteXmlFile>	    			
+    				<suiteXmlFile>src/main/resources/testng_restapi_test_suite.xml</suiteXmlFile>	    			
+    			    	<suiteXmlFile>src/test/java/com/amsarmada/qa/automation/cucumber/bdd/testrunners/testng-cucumber.xml</suiteXmlFile>	    			
     			</suiteXmlFiles>
     		</configuration>
   </plugin>
