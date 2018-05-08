@@ -261,8 +261,9 @@ the unit tests of an application. It generates reports in two different file for
     	   		<include>**/*Endpoints.java</include>	
     			</includes>		-->
     			<suiteXmlFiles>
-		    		<suiteXmlFile>src/main/resources/testng_hcp_test_suite.xml</suiteXmlFile>	    			
- <!--    				<suiteXmlFile>src/main/resources/testng_restapi_test_suite.xml</suiteXmlFile>	    			
+    			<suiteXmlFile>src/main/resources/testng_restapi_test_suite.xml</suiteXmlFile>
+		    		    			
+ <!--    		<suiteXmlFile>src/main/resources/testng_hcp_test_suite.xml</suiteXmlFile>				    			
     			    	<suiteXmlFile>src/main/resources/testng-cucumber.xml</suiteXmlFile>
     			    	<suiteXmlFile>src/main/resources/testng_data_validation.xml</suiteXmlFile>
  -->    			    		    			
