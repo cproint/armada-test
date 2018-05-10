@@ -4,21 +4,26 @@ import org.testng.annotations.Test;
 
 import com.amsarmada.qa.automation.util.TestUtil;
 
+import io.restassured.builder.ResponseSpecBuilder;
+import io.restassured.http.ContentType;
+import io.restassured.specification.ResponseSpecification;
+
 import static org.hamcrest.Matchers.*;
 
 public class BillsEndpoints extends TestUtil{
 
 		@Test(priority = 1, enabled = true)
 		public void testGetAllBillsEndpointByServiceAccountId() {
-						givenContentTypeAndHeader()
+							givenContentTypeAndHeader()
 							.and().param("isActual", true)
 							.and().param("tag", "power.grid")
 							.and().param("source", "UtilityAPI")
 						.when().get(getBaseURI() + "/serviceAccounts/"+getServiceAccountId()+"/bills")
-						.then().assertThat().statusCode(200)
-							.and().assertThat().body("serviceAccountId", hasItem(Integer.parseInt(getServiceAccountId())))
-							.and().assertThat().body("tag", hasItem("power.grid"))
-							.and().assertThat().body("source", hasItem("UtilityAPI"));		
+						.then().assertThat().spec(checkAPIStatusCodeAndContentType())
+						.and().body("serviceAccountId", hasItem(Integer.parseInt(getServiceAccountId())))
+						.and().body("tag", hasItem("power.grid"))
+						.and().body("source", hasItem("UtilityAPI"));
+			
 		}
 		
 		@Test(priority = 2, enabled = true)

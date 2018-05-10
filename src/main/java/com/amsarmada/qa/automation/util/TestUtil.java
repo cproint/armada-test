@@ -45,8 +45,11 @@ import org.testng.annotations.Test;
 
 import com.amsarmada.qa.automation.base.TestBase;
 
+import io.restassured.builder.ResponseSpecBuilder;
+import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
+import io.restassured.specification.ResponseSpecification;
 
 public class TestUtil extends TestBase {
 	
@@ -251,6 +254,7 @@ public class TestUtil extends TestBase {
 		}
 		
 
+		
 	// End - These are Selenium UI based utility methods
 	
 	   public static String getServiceAccountNumber() {
@@ -269,6 +273,16 @@ public class TestUtil extends TestBase {
 	    public static String getBaseURI() {
 	        return baseURI;
 	    }
+	    
+		public ResponseSpecification checkAPIStatusCodeAndContentType() {
+		ResponseSpecification checkStatusCodeAndContentType = 
+			    new ResponseSpecBuilder().
+			        expectStatusCode(200).
+			        expectContentType(ContentType.JSON).
+			        build();
+		return checkStatusCodeAndContentType;
+		
+		}
 
 	    public static String getEnvironment() {
 

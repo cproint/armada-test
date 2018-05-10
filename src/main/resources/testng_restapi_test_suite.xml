@@ -10,7 +10,6 @@
 
 
 
-   <test name = "RestAPI Automation Test Cases">
    <!--
       <groups>
          <run>
@@ -19,9 +18,33 @@
          </run>
       </groups>
    -->
+<!-- 	<test name = "RestAPI Automation Test Cases - AggregationResourceEndpoints"> 
+	    <classes>
+	         <class name="com.amsarmada.qa.automation.restapi.tests.AggregationResourceEndpoints"> </class>
+	    </classes> 
+	</test>
+
+		<test name = "RestAPI Automation Test Cases - BalancingAuthoritiesEndpoints"> 
+	    <classes>
+	         <class name="com.amsarmada.qa.automation.restapi.tests.BalancingAuthoritiesEndpoints"> </class>
+	    </classes> 
+	</test>-->
+		
+		<test name = "RestAPI Automation Test Cases - BillPeriodsEndpoints"> 
+	    <classes>
+	         <class name="com.amsarmada.qa.automation.restapi.tests.BillPeriodsEndpoints"> </class>
+	    </classes> 
+	</test> 
+
+		<test name = "RestAPI Automation Test Cases - BillsEndpoints"> 
+	    <classes>
+	         <class name="com.amsarmada.qa.automation.restapi.tests.BillsEndpoints"> </class>
+	    </classes> 
+	</test>
+	
+   <!--
       <classes>
           <class name = "com.amsarmada.qa.automation.restapi.tests.AggregationResourceEndpoints" />
- <!--         <class name = "com.amsarmada.qa.automation.restapi.tests.AssetsEndpoints" />
           <class name = "com.amsarmada.qa.automation.restapi.tests.BalancingAuthoritiesEndpoints" />
           <class name = "com.amsarmada.qa.automation.restapi.tests.BillPeriodsEndpoints" />
           <class name = "com.amsarmada.qa.automation.restapi.tests.BillsEndpoints" />
@@ -56,8 +79,9 @@
           <class name = "com.amsarmada.qa.automation.restapi.tests.TelemetriesEndpoints" />
           <class name = "com.amsarmada.qa.automation.restapi.tests.UsersEndpoints" />
           <class name = "com.amsarmada.qa.automation.restapi.tests.WeatherEndpoints" />
-     --> </classes>
-   </test>
+      </classes>
+     --> 
+  
  
   
 </suite>
