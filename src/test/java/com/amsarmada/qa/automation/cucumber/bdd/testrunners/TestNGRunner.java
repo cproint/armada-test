@@ -18,7 +18,7 @@ import com.amsarmada.qa.automation.util.TestUtil;
 @CucumberOptions(features = {"src/test/java/com/amsarmada/qa/automation/cucumber/bdd/features/"},		//specify Features folder where all feature files exist
 				glue={"com.amsarmada.qa.automation.cucumber.bdd.stepdefinitions"},	//specify package name where where all StepDefinition files exist
 				// plugin = {"pretty:STDOUT","html:test-output", "json:json_output/cucumber.json", "junit:junit_xml/cucumber.xml",
-				plugin = {"com.cucumber.listener.ExtentCucumberFormatter:test-output/cucumber_bdd_extent_report.html"},
+				plugin = {"com.cucumber.listener.ExtentCucumberFormatter:test-output/extent_test_report.html"},
 				 monochrome = true, //display the console output in a proper readable format
 				 strict = true, //it will check if any step is not defined in step definition file
 				 dryRun = false //to check the mapping is proper between feature file and step def file
