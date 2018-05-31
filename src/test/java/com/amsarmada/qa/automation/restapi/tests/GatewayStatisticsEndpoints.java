@@ -1,5 +1,7 @@
 package com.amsarmada.qa.automation.restapi.tests;
 
+import static io.restassured.RestAssured.given;
+
 import org.testng.annotations.Test;
 
 import com.amsarmada.qa.automation.util.TestUtil;
@@ -86,7 +88,9 @@ public class GatewayStatisticsEndpoints extends TestUtil{
 		}
 		@Test(priority = 9, enabled = true)
 		public void testGetPerformanceBasedIncentiveEndpointByServiceAccountId() {	
-			givenContentTypeAndHeader()
+			//givenContentTypeAndHeader()
+given().contentType("application/json")
+.and().header("Authorization", getAuthToken())
 			.and().param("startTime","2018-01")
 			.and().param("endTime","2018-02")
 			.when().get(getBaseURI() + "/serviceAccounts/"+getServiceAccountId()+"/pbi")

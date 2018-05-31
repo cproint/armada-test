@@ -6,6 +6,8 @@ import java.util.Map;
 import org.testng.annotations.Test;
 
 import com.amsarmada.qa.automation.util.TestUtil;
+
+import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
 public class LookupsEndpoints extends TestUtil{
@@ -22,7 +24,10 @@ public class LookupsEndpoints extends TestUtil{
 		@Test(priority = 2, enabled = true)
 		public void testGetGenabilityLookupEndpointByLookupName() {
 						//TODO: AMS-3638
-						givenContentTypeAndHeader()
+			//givenContentTypeAndHeader()
+			given().contentType("application/json")
+				.and().header("Authorization", getAuthToken())
+
 						.when().get(getBaseURI() + "/lookups/property/"+genabilityLookupIdAndName.get("genabilityLookupName"))
 						.then().assertThat().statusCode(200).log().all()
 						.and().assertThat().body("propertyKey", equalTo(genabilityLookupIdAndName.get("genabilityLookupName")));		

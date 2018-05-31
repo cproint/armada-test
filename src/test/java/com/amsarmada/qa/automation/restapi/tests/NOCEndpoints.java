@@ -3,6 +3,8 @@ package com.amsarmada.qa.automation.restapi.tests;
 import static org.testng.Assert.assertTrue;
 
 import org.testng.annotations.Test;
+
+import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
 import com.amsarmada.qa.automation.util.TestUtil;
@@ -52,7 +54,9 @@ public class NOCEndpoints extends TestUtil{
 		
 		@Test(priority = 5, enabled = true)
 		public void testGetCustomerContractsNOCEndpoint() {	
-			givenContentTypeAndHeader()
+			//givenContentTypeAndHeader()
+			given().contentType("application/json")
+				.and().header("Authorization", getAuthToken())
 			.and().param("yearMonth", "2017-08")
 			.when().get(getBaseURI() + "/contracts/customer/noc")
 			.then().assertThat().statusCode(200)
@@ -79,7 +83,9 @@ public class NOCEndpoints extends TestUtil{
 		
 		@Test(priority = 7, enabled = true)
 		public void testGetEventDispatchNOCReportEndpointByContractId() {	
-			givenContentTypeAndHeader()
+			//givenContentTypeAndHeader()
+			given().contentType("application/json")
+				.and().header("Authorization", getAuthToken())
 			.and().param("contractId", getCustomerContractId())
 			.and().param("yearMonth", "2016-08")
 			.and().param("calculationMethod", "SCETenInTen")
@@ -105,7 +111,9 @@ public class NOCEndpoints extends TestUtil{
 		
 		@Test(priority = 9, enabled = true)
 		public void testGetNOCDispatchEventsEndpointByDispatchEventId() {	
-			givenContentTypeAndHeader()
+			//givenContentTypeAndHeader()
+			given().contentType("application/json")
+				.and().header("Authorization", getAuthToken())
 			.when().get(getBaseURI() + "/events/dispatch/noc/"+getDispatchEventId())
 			.then().assertThat().statusCode(200);
 			//.and().assertThat().body("customerName", equalTo("Irvine Company"));		

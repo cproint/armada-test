@@ -4,6 +4,7 @@ import org.apache.log4j.Logger;
 import org.apache.log4j.PropertyConfigurator;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 
@@ -40,7 +41,16 @@ public class DriverInit {
 			System.setProperty(FirefoxDriver.SystemProperty.DRIVER_USE_MARIONETTE,"true");
 			driver = new FirefoxDriver(options); //works with Selenium 3.8.1 but not with 3.11.0
 
-		} else {
+		} else if (browser.equalsIgnoreCase("headless")){
+			System.setProperty("webdriver.chrome.driver", System.getProperty("user.dir") + "/Drivers/chromedriver");
+	        // Add options to Google Chrome. The window-size is important for responsive sites
+	        ChromeOptions options = new ChromeOptions();
+	        options.addArguments("headless");
+	        options.addArguments("window-size=1200x600");
+
+			driver = new ChromeDriver(options); 
+		}
+		  else {
 			logger.info("Unknown Browser: "+ browser);
 		}
 		

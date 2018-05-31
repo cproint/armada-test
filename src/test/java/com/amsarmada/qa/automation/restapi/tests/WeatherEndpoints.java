@@ -1,5 +1,6 @@
 package com.amsarmada.qa.automation.restapi.tests;
 
+import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
 import org.testng.annotations.Test;
@@ -9,7 +10,9 @@ import com.amsarmada.qa.automation.util.TestUtil;
 public class WeatherEndpoints extends TestUtil{
 		@Test(priority = 1, enabled = true) // groups = { "sanity", "regression" }
 		public void testDailyWeatherEndpointByServiceAccountId() {			
-						givenContentTypeAndHeader()
+			//givenContentTypeAndHeader()
+			given().contentType("application/json")
+				.and().header("Authorization", getAuthToken())
 						.when().get(getBaseURI() + "/weather/daily/"+getServiceAccountId())
 						.then().assertThat().statusCode(200)
 							.and().assertThat().body("source", hasItems("Historical","Forecast"));
@@ -17,7 +20,9 @@ public class WeatherEndpoints extends TestUtil{
 	
 		@Test(priority = 2, enabled = true) //, groups = { "sanity" }
 		public void testHourlyWeatherEndpointByServiceAccountId() {			
-						givenContentTypeAndHeader()
+			//givenContentTypeAndHeader()
+			given().contentType("application/json")
+				.and().header("Authorization", getAuthToken())
 							.and().param("startTime", getStartDate())
 							.and().param("endTime", getEndDate())
 						.when().get(getBaseURI() +  "/weather/hourly/"+getServiceAccountId())

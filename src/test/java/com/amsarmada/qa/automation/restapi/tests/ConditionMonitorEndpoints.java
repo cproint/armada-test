@@ -4,6 +4,7 @@ import org.testng.annotations.Test;
 
 import com.amsarmada.qa.automation.util.TestUtil;
 
+import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
 public class ConditionMonitorEndpoints extends TestUtil{
@@ -34,7 +35,9 @@ public class ConditionMonitorEndpoints extends TestUtil{
 		
 		@Test(priority = 4, enabled = true)
 		public void testGetConditionMonitorHistoryEndpointByGatewayIdAndTypeGatewayNotConnected() {			
-						givenContentTypeAndHeader()
+						//givenContentTypeAndHeader()
+			given().contentType("application/json")
+			.and().header("Authorization", getAuthToken())
 							.and().param("type", "gateway_not_connected")
 						.when().get(getBaseURI() + "/gateways/"+getGatewayIdForServiceAccountId()+"/conditions")
 						.then().assertThat().statusCode(200)
@@ -43,7 +46,9 @@ public class ConditionMonitorEndpoints extends TestUtil{
 		}
 		@Test(priority = 5, enabled = true)
 		public void testGetLatestConditionEndpointByGatewayIdAndTypeGatewayNotConnected() {			
-						givenContentTypeAndHeader()
+						//givenContentTypeAndHeader()
+			given().contentType("application/json")
+			.and().header("Authorization", getAuthToken())
 							.and().param("type", "gateway_not_connected")
 						.when().get(getBaseURI() + "/gateways/"+getGatewayIdForServiceAccountId()+"/conditions")
 						.then().assertThat().statusCode(200)
@@ -61,7 +66,9 @@ public class ConditionMonitorEndpoints extends TestUtil{
 
 		@Test(priority = 7, enabled = true)
 		public void testGetGlobalLatestConditionEndpointByConditionType() {			
-						givenContentTypeAndHeader()
+						//givenContentTypeAndHeader()
+			given().contentType("application/json")
+			.and().header("Authorization", getAuthToken())
 							.and().param("type", "gateway_not_connected")
 						.when().get(getBaseURI() + "/conditions/global/latest")
 						.then().assertThat().statusCode(isOneOf(200,204));

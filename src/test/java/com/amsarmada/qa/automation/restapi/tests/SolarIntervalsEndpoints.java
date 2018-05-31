@@ -1,6 +1,8 @@
 package com.amsarmada.qa.automation.restapi.tests;
 
 import org.testng.annotations.Test;
+
+import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 import static org.testng.Assert.assertTrue;
 
@@ -40,7 +42,9 @@ public class SolarIntervalsEndpoints extends TestUtil{
 		@Test(priority = 3, enabled = true)
 		public void testGetSolarIntervalEndpointByClosestSource() {			
 			
-					givenContentTypeAndHeader()
+			//givenContentTypeAndHeader()
+			given().contentType("application/json")
+				.and().header("Authorization", getAuthToken())
 						.and().param("latitude", latitudeAndLongitude.get("latitude"))
 						.and().param("longitude", latitudeAndLongitude.get("longitude"))
 						.and().param("source", "pvwatts")

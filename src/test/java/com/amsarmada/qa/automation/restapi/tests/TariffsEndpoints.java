@@ -3,6 +3,8 @@ package com.amsarmada.qa.automation.restapi.tests;
 import static org.testng.Assert.assertTrue;
 
 import org.testng.annotations.Test;
+
+import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
 import com.amsarmada.qa.automation.util.TestUtil;
@@ -27,7 +29,9 @@ public class TariffsEndpoints extends TestUtil{
 		
 		@Test(priority = 3, enabled = true)
 		public void testGetTariffsEndpointByTariffId() {			
-						givenContentTypeAndHeader()
+			//givenContentTypeAndHeader()
+			given().contentType("application/json")
+				.and().header("Authorization", getAuthToken())
 						.when().get(getBaseURI() + "/tariffs/"+getTariffId())
 						.then().assertThat().statusCode(200)
 						.and().assertThat().body("json.lseName", containsInAnyOrder("Southern California Edison Co"));		
@@ -70,7 +74,9 @@ public class TariffsEndpoints extends TestUtil{
 		@Test(priority = 8, enabled = true)
 		public void testGetSeasonTariffRateChangesEndpointByMasterTariffId() {
 
-						givenContentTypeAndHeader()
+			//givenContentTypeAndHeader()
+			given().contentType("application/json")
+				.and().header("Authorization", getAuthToken())
 						.and().param("startTime", getStartDate())
 						.and().param("endTime", getEndDate())
 						.and().param("timezone", "America/Los_Angeles")

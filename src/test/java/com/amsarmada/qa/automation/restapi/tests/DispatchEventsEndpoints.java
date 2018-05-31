@@ -3,6 +3,8 @@ package com.amsarmada.qa.automation.restapi.tests;
 import org.testng.annotations.Test;
 
 import com.amsarmada.qa.automation.util.TestUtil;
+
+import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
 public class DispatchEventsEndpoints extends TestUtil{
@@ -25,7 +27,9 @@ public class DispatchEventsEndpoints extends TestUtil{
 
 		@Test(priority = 3, enabled = true)
 		public void testGetRADispatchEventsEndpointByDateRange() {			
-						givenContentTypeAndHeader()
+			//givenContentTypeAndHeader()
+given().contentType("application/json")
+.and().header("Authorization", getAuthToken())
 							.and().param("startTime", "2016-12-13T20:00:00.000Z")
 							.and().param("endTime", getEndDate())
 						.when().get(getBaseURI() + "/events/dispatch/ra")
@@ -35,7 +39,9 @@ public class DispatchEventsEndpoints extends TestUtil{
 		
 		@Test(priority = 4, enabled = true)
 		public void testGetCurrentlyActivesipatchEventsEndpoint() {			
-						givenContentTypeAndHeader()
+					//givenContentTypeAndHeader()
+						given().contentType("application/json")
+							.and().header("Authorization", getAuthToken())
 						.when().get(getBaseURI() + "/events/dispatch/current")
 						.then().assertThat().statusCode(200);		
 		}
@@ -43,8 +49,10 @@ public class DispatchEventsEndpoints extends TestUtil{
 
 		@Test(priority = 5, enabled = true)
 		public void testGetAllDispatchEventsEndpointByDateRange() {			
-						givenContentTypeAndHeader()
-							.and().param("startTime", "2016-12-13T20:00:00.000Z")
+						//givenContentTypeAndHeader()
+			given().contentType("application/json")
+			.and().header("Authorization", getAuthToken())
+						.and().param("startTime", "2016-12-13T20:00:00.000Z")
 							.and().param("endTime", getEndDate())
 						.when().get(getBaseURI() + "/events/dispatch")
 						.then().assertThat().statusCode(200)
@@ -63,12 +71,14 @@ public class DispatchEventsEndpoints extends TestUtil{
 		
 		@Test(priority = 6, enabled = true)
 		public void testGetCurrentEventsEndpointByServiceAccountIdAndDateRange() {			
-						givenContentTypeAndHeader()
+			//givenContentTypeAndHeader()
+given().contentType("application/json")
+.and().header("Authorization", getAuthToken())
 							.and().param("startTime", "2016-12-13T20:00:00.000Z")
 							.and().param("endTime", getEndDate())
 						.when().get(getBaseURI() + "/serviceAccounts/"+getServiceAccountId()+"/events")
 						.then().assertThat().statusCode(200)
 							.and().assertThat().content("fullDispatch", hasItem(false));	
-						
+		 				
 		}
 }

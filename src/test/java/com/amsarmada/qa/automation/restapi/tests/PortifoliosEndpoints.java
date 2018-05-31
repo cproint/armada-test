@@ -4,13 +4,17 @@ package com.amsarmada.qa.automation.restapi.tests;
 import org.testng.annotations.Test;
 
 import com.amsarmada.qa.automation.util.TestUtil;
+
+import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
 public class PortifoliosEndpoints extends TestUtil{
 
 		@Test(priority = 1, enabled = true)
 		public void testGetOptimalPortfolioEndpointByServiveAccountId() {	
-								givenContentTypeAndHeader()
+			//givenContentTypeAndHeader()
+			given().contentType("application/json")
+				.and().header("Authorization", getAuthToken())
 									.and(). param("serviceAccountId",getServiceAccountId())
 									.and(). param("type", "PerfectForesight")
 									.and(). param("startTime",getStartDate())
@@ -24,8 +28,10 @@ public class PortifoliosEndpoints extends TestUtil{
 		@Test(priority = 2, enabled = true)
 		public void testGetAllBillsEndpointByServiveAccountIdAndPortfolioId() {	
 			
-			logger.info(getPortfolioId());
-					givenContentTypeAndHeader()
+			//givenContentTypeAndHeader()
+			given().contentType("application/json")
+				.and().header("Authorization", getAuthToken())
+
 					.when().get(getBaseURI() + "/portfolios/"+getPortfolioId()+"/serviceAccounts/"+getServiceAccountId()+"/bills")
 					.then().assertThat().statusCode(200)
 					.and().assertThat().body("source", hasItem("Optimization"));		

@@ -8,13 +8,16 @@ import io.restassured.builder.ResponseSpecBuilder;
 import io.restassured.http.ContentType;
 import io.restassured.specification.ResponseSpecification;
 
+import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
 public class BillsEndpoints extends TestUtil{
 
 		@Test(priority = 1, enabled = true)
 		public void testGetAllBillsEndpointByServiceAccountId() {
-							givenContentTypeAndHeader()
+							//givenContentTypeAndHeader()
+			given().contentType("application/json")
+			.and().header("Authorization", getAuthToken())
 							.and().param("isActual", true)
 							.and().param("tag", "power.grid")
 							.and().param("source", "UtilityAPI")

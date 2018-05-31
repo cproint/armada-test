@@ -125,7 +125,7 @@ public class TestBase extends DriverInit {
             dbPassword = prop.getProperty("stage_DBPassword");
         }
 
-        else if (environment.equalsIgnoreCase("Dev")){
+        else if (environment.equalsIgnoreCase("develop")){
             clientId = prop.getProperty("dev_client_id");
             adminUserName = prop.getProperty("dev_username");
             adminPassword = prop.getProperty("dev_password");
