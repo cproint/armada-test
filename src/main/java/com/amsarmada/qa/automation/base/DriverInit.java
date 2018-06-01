@@ -34,7 +34,9 @@ public class DriverInit {
 	public WebDriver openBrowser(String browser){
 
 		if (browser.equalsIgnoreCase("chrome")){
-			System.setProperty("webdriver.chrome.driver", System.getProperty("user.dir") + "/Drivers/chromedriver");	
+			//System.setProperty("webdriver.chrome.driver", System.getProperty("user.dir") + "/Drivers/chromedriver");	
+			System.setProperty("webdriver.chrome.driver", "/usr/local/bin/chromedriver");	
+			
 			driver = new ChromeDriver();
 		} else if (browser.equalsIgnoreCase("firefox")){
 			System.setProperty("webdriver.gecko.driver", System.getProperty("user.dir") + "/Drivers/geckodriver");
