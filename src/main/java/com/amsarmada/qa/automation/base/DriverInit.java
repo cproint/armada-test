@@ -51,8 +51,8 @@ public class DriverInit {
 			System.setProperty(FirefoxDriver.SystemProperty.DRIVER_USE_MARIONETTE,"true");
 			driver = new FirefoxDriver(options); //works with Selenium 3.8.1 but not with 3.11.0
 
-		} else if (browser.equalsIgnoreCase("headless") && !System.getProperty("os.name").contains("Mac OS")){
-			System.out.println(System.getProperty("os.name"));
+		} else if (browser.equalsIgnoreCase("headless") && System.getProperty("os.name").contains("Linux")){
+			logger.info("OS Version    :     "+ System.getProperty("os.name"));
 			System.setProperty("webdriver.chrome.driver", "/usr/local/bin/chromedriver");
 	        // Add options to Google Chrome. The window-size is important for responsive sites
 	        ChromeOptions options = new ChromeOptions();
