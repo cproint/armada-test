@@ -33,15 +33,25 @@ public class DriverInit {
 	
 	public WebDriver openBrowser(String browser){
 
-		if (browser.equalsIgnoreCase("chrome")){
+		if (browser.equalsIgnoreCase("chrome") && System.getProperty("os.name").contains("Mac OS")){
 			System.setProperty("webdriver.chrome.driver", System.getProperty("user.dir") + "/Drivers/chromedriver");				
 			driver = new ChromeDriver();
-		} else if (browser.equalsIgnoreCase("firefox")){
+
+		} else if (browser.equalsIgnoreCase("headless") && System.getProperty("os.name").contains("Mac OS")){
+			System.setProperty("webdriver.chrome.driver", System.getProperty("user.dir") + "/Drivers/chromedriver");				
+	        // Add options to Google Chrome. The window-size is important for responsive sites
+	        ChromeOptions options = new ChromeOptions();
+	        options.addArguments("headless");
+	        options.addArguments("window-size=1200x600");
+
+			driver = new ChromeDriver(options); 
+		} 
+		else if (browser.equalsIgnoreCase("firefox")){
 			System.setProperty("webdriver.gecko.driver", System.getProperty("user.dir") + "/Drivers/geckodriver");
 			System.setProperty(FirefoxDriver.SystemProperty.DRIVER_USE_MARIONETTE,"true");
 			driver = new FirefoxDriver(options); //works with Selenium 3.8.1 but not with 3.11.0
 
-		} else if (browser.equalsIgnoreCase("headless")){
+		} else if (browser.equalsIgnoreCase("headless") && System.getProperty("os.name").contains("Mac OS")){
 			System.setProperty("webdriver.chrome.driver", "/usr/local/bin/chromedriver");
 	        // Add options to Google Chrome. The window-size is important for responsive sites
 	        ChromeOptions options = new ChromeOptions();
@@ -49,9 +59,10 @@ public class DriverInit {
 	        options.addArguments("window-size=1200x600");
 
 			driver = new ChromeDriver(options); 
+			
 		}
 		  else {
-			logger.info("Unknown Browser: "+ browser);
+			logger.info("Unsupported Browser: "+ browser);
 		}
 		
 		
