@@ -47,6 +47,7 @@ public class TestBase extends DriverInit {
 	public static String dbUserName;
 	public static String dbPassword;
 
+	public static String hostCustomerURL;
 	protected static String serviceAccountName;
 
 	
@@ -77,6 +78,7 @@ public class TestBase extends DriverInit {
 
         // Read Authentication/Authorization setup details from property file
         if (environment.equalsIgnoreCase("Production")){
+        	
             clientId = prop.getProperty("prod_client_id");
             adminUserName = prop.getProperty("prod_admin_username");
             adminPassword = prop.getProperty("prod_admin_password");
@@ -90,6 +92,8 @@ public class TestBase extends DriverInit {
             dbURL = prop.getProperty("prod_databaseURL");
             dbUserName = prop.getProperty("prod_DBUserName");
             dbPassword = prop.getProperty("prod_DBPassword");
+            
+            hostCustomerURL = prop.getProperty("prod_hcpURL");
         }
 
         else if (environment.equalsIgnoreCase("QA")){
@@ -107,6 +111,8 @@ public class TestBase extends DriverInit {
             dbURL = prop.getProperty("qa_databaseURL");
             dbUserName = prop.getProperty("qa_DBUserName");
             dbPassword = prop.getProperty("qa_DBPassword");
+            
+            hostCustomerURL = prop.getProperty("qa_hcpURL");
         }
 
         else if (environment.equalsIgnoreCase("Staging")){
@@ -123,9 +129,13 @@ public class TestBase extends DriverInit {
             dbURL = prop.getProperty("stage_databaseURL");
             dbUserName = prop.getProperty("stage_DBUserName");
             dbPassword = prop.getProperty("stage_DBPassword");
+            
+            hostCustomerURL = prop.getProperty("stage_hcpURL");
+
         }
 
         else if (environment.equalsIgnoreCase("develop")){
+
             clientId = prop.getProperty("dev_client_id");
             adminUserName = prop.getProperty("dev_username");
             adminPassword = prop.getProperty("dev_password");
@@ -137,6 +147,9 @@ public class TestBase extends DriverInit {
             dbURL = prop.getProperty("dev_databaseURL");
             dbUserName = prop.getProperty("dev_DBUserName");
             dbPassword = prop.getProperty("dev_DBPassword");
+            
+            hostCustomerURL = prop.getProperty("dev_hcpURL");
+
         } 
         
         else {
@@ -162,9 +175,8 @@ public class TestBase extends DriverInit {
 		driver.manage().timeouts().implicitlyWait(Long.parseLong(prop.getProperty("IMPLICIT_WAIT_TIMEOUT")), TimeUnit.SECONDS);
 		driver.manage().timeouts().pageLoadTimeout(30, TimeUnit.SECONDS);
 		
-		
-		driver.get(prop.getProperty("url"));
-		logger.info("url launched");
+		driver.get(hostCustomerURL);
+		logger.info("Host Customer Portal on " + environment +" environment is launched");
 	}
 	
 	public static void setupExtentReport(){

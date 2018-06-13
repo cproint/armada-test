@@ -1,5 +1,6 @@
 package com.amsarmada.qa.automation.hcp.tests;
 
+import com.amsarmada.qa.automation.util.TestUtil;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 
@@ -61,7 +62,6 @@ public class LoginPageTest extends TestBase {
 	@BeforeMethod
 	public void setup(){
 	  
-		
 		//logger.info("Before calling launchBrowser()");
 		launchBrowser();
 		loginPage = new LoginPage();
@@ -75,6 +75,7 @@ public class LoginPageTest extends TestBase {
 	//@Test(priority = 1, retryAnalyzer = com.amsarmada.qa.automation.retryanalyzer.RetryAnalyzer.class)
 	@Test(priority = 1, groups = {"sanity"}, enabled = true)
 	public void verifyLoginPageTitle() {
+		TestUtil.getDBConnection();
 		// Tried with this.getClass().getEnclosingMethod().getName()... Not working...shows NP Exception  
 		class Local{};
 		extentTest = extent.startTest(Local.class.getEnclosingMethod().getName());

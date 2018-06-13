@@ -393,6 +393,7 @@ public class TestUtil extends TestBase {
 	        dbConnection = null;
             try {
 				dbConnection = DriverManager.getConnection(dbURL, dbUserName, dbPassword);
+				System.out.println("Connected to " + TestBase.environment + " database");
 			} catch (SQLException e) {
 				e.printStackTrace();
 			}    	
