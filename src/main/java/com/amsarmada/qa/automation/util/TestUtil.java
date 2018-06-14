@@ -304,7 +304,7 @@ public class TestUtil extends TestBase {
 	            jsonObject = new JSONObject(response.asString());
 
 	            headerValue = jsonObject.getString("token_type") + " " + jsonObject.getString("access_token");
-	            //logger.info(headerValue);
+	            logger.info(headerValue);
 	        }
 	        return headerValue;
 	    }

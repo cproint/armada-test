@@ -269,6 +269,7 @@ the unit tests of an application. It generates reports in two different file for
     			</includes>		-->
     			<suiteXmlFiles>
     			<suiteXmlFile>src/main/resources/testng_cucumber_bdd_test_suite.xml</suiteXmlFile>
+		    	<suiteXmlFile>src/main/resources/testng_hcp_test_suite.xml</suiteXmlFile>				    			
 		    		    			
  <!--    		<suiteXmlFile>src/main/resources/testng_hcp_test_suite.xml</suiteXmlFile>				    			
     			    	<suiteXmlFile>src/main/resources/testng_cucumber_bdd_test_suite.xml</suiteXmlFile>

@@ -115,30 +115,13 @@ public class TestBase extends DriverInit {
             hostCustomerURL = prop.getProperty("qa_hcpURL");
         }
 
-        else if (environment.equalsIgnoreCase("Staging")){
-            clientId = prop.getProperty("stage_client_id");
-            adminUserName = prop.getProperty("stage_admin_username");
-            adminPassword = prop.getProperty("stage_admin_password");
-            userName = prop.getProperty("stage_username");
-            password = prop.getProperty("stage_password");
-            connection = prop.getProperty("stage_connection");
-            grantType = prop.getProperty("stage_grant_type");
-            scope = prop.getProperty("stage_scope");
-            baseURI = prop.getProperty("stage_baseURI");
-
-            dbURL = prop.getProperty("stage_databaseURL");
-            dbUserName = prop.getProperty("stage_DBUserName");
-            dbPassword = prop.getProperty("stage_DBPassword");
-            
-            hostCustomerURL = prop.getProperty("stage_hcpURL");
-
-        }
-
         else if (environment.equalsIgnoreCase("develop")){
 
             clientId = prop.getProperty("dev_client_id");
-            adminUserName = prop.getProperty("dev_username");
-            adminPassword = prop.getProperty("dev_password");
+            adminUserName = prop.getProperty("dev_admin_username");
+            adminPassword = prop.getProperty("dev_admin_password");
+            userName = prop.getProperty("dev_username");
+            password = prop.getProperty("dev_password");
             connection = prop.getProperty("dev_connection");
             grantType = prop.getProperty("dev_grant_type");
             scope = prop.getProperty("dev_scope");
