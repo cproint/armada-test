@@ -1,7 +1,6 @@
 pipeline {
     agent any
     stages {
-        /* "Build" and "Test" stages omitted */
 
         stage('Deploy - Develop') {
             steps {
