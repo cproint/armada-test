@@ -7,6 +7,13 @@ pipeline {
                 sh './deploy develop'
                 sh './run-smoke-tests'
             }
+            post {
+    				success {
+        				slackSend channel: '#builds',
+                  	color: 'good',
+                  	message: "The pipeline ${currentBuild.fullDisplayName} completed successfully."
+    				}
+			}
         }
 
         stage('Deploy - QA') {
@@ -14,6 +21,13 @@ pipeline {
                 sh './deploy qa'
                 sh './run-regression-tests'
             }
+            post {
+    				success {
+        				slackSend channel: '#builds',
+                  	color: 'good',
+                  	message: "The pipeline ${currentBuild.fullDisplayName} completed successfully."
+    				}
+			}            
         }
 
         stage('Sanity check') {
@@ -27,6 +41,13 @@ pipeline {
                 sh './deploy production'
                 sh './run-smoke-tests'
             }
+            post {
+    				success {
+        				slackSend channel: '#builds',
+                  	color: 'good',
+                  	message: "The pipeline ${currentBuild.fullDisplayName} completed successfully."
+    				}
+			}            
         }
     }
 }
