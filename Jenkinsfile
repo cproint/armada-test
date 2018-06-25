@@ -4,7 +4,8 @@ pipeline {
 
         stage('Deploy - Develop') {
             steps {
-                sh './deploy develop'
+                sh 'aws elasticbeanstalk update-environment --application-name armada --environment-name develop-web --version-label web-develop-2642-de3e6efc'
+                sh 'aws elasticbeanstalk update-environment --application-name armada --environment-name develop-worker --version-label worker-develop-2642-de3e6efc'
                 sh './run-smoke-tests'
             }
             post {
