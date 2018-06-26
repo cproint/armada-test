@@ -19,8 +19,8 @@ pipeline {
 
         stage('Deploy - QA') {
             steps {
-                sh 'aws elasticbeanstalk update-environment --application-name armada --environment-name qa-web --version-label web-develop-2642-de3e6efc'
-                sh 'aws elasticbeanstalk update-environment --application-name armada --environment-name qa-worker --version-label worker-develop-2642-de3e6efc'
+                sh 'aws elasticbeanstalk update-environment --application-name armada --environment-name qa-web --version-label xxxweb-develop-2642-de3e6efcxxx'
+                sh 'aws elasticbeanstalk update-environment --application-name armada --environment-name qa-worker --version-label xxxworker-develop-2642-de3e6efcxxx'
                 sh './run-regression-tests'
             }
             post {
