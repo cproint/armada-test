@@ -54,6 +54,8 @@ Tech Stack: Java 8, RestAssured Framework, TestNG, Extent Reports, log4j, Maven
 
 *D. Cucumber BDD Tests:* 
 
+Note: Even though some of the endpoints are automated using BDD type of framework but it is just for experimental sake. I would advise, use RestAssured for endpoint automation. 
+
 Tech Stack: Java 8, TestNG/JUnit, Cucumber, Gherkin, RestAssured Framework, Extent Reports, log4j, Maven 
 
 1) The goal of Cucubmber BDD Tests are to run smoke/sanity tests on rest endpoints. These are sanity tests are defined using Cucumber because it will be useful as foundation for working in the Scrum Team where all tests should be in the format of Given-When-Then format where feature files can be written by Product Managers or Product Owners and implementations (Step Definions) can be implemented by QA Engineers.
