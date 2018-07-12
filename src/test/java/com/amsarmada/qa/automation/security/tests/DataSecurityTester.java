@@ -9,6 +9,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 
@@ -43,43 +44,65 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 public class DataSecurityTester extends TestUtil {
 
 
-		String serviceAccountId;
-		String gatewayId;
-		String portfolioId;
+	Statement stmt;
+	String serviceAccountId;
+	String utilityServiceAccountNumber;
+	String totalRowsInServiceAccount;
+	String endDate;
+	String startDate;
+	String cityName;
+	String stateName;
+	String gatewayId;
+	String totalgatewayIds;
+	String hostCustomerId;
+	String organizationId;
+	String organizationName;
+	String balancingAuthorityId;
+	String analysisId;
+	String balancingAuthorityAbbreviation;
+	String hostCustomerRunId;
+	String portfolioId;
+	String lseId;
+	String lseCode;
+	String lseName;
+	String calendarId;
+	String masterTariffId;
+	String tariffId;
+	String ppaId;
+	String userId;
 
-		SimpleDateFormat simpleDateFormat;
-		Calendar calendar;
-		Connection dbConnection;
-		ResultSet rs;
+	SimpleDateFormat simpleDateFormat;
+	Calendar calendar;
+	Connection dbConnection;
+	ResultSet rs;
 
-		String sqlQuery;
-		String sqlResult;
-		Logger logger;
-		String headerValue;
-		String headerValueAdmin;
-		String clientId;
-		String userName;
-		String password;
-		String adminUserName;
-		String adminPassword;
-		String connection;
-		String grantType;
-		String scope;
-		String marketType;
-		String nodeType;
-		String scheduleId;
-		String dispatchEventId;
-		String assetName;
-		String intervalFileUploadId;
-		String csvFileName;
-		String expiredToken;
+	String sqlQuery;
+	String sqlResult;
+	Logger logger;
+	String headerValue;
+	String headerValueAdmin;
+	String clientId;
+	String userName;
+	String password;
+	String adminUserName;
+	String adminPassword;
+	String connection;
+	String grantType;
+	String scope;
+	String marketType;
+	String nodeType;
+	String scheduleId;
+	String dispatchEventId;
+	String assetName;
+	String intervalFileUploadId;
+	String csvFileName;
+	String expiredToken;
 
-		String original_user_role_permission = "update user_role set permissions = '{\"canDispatch\": true, \"hostCustomerIds\": [], \"serviceAccountIds\": [], \"canAdministerUsers\": true, \"canUpdateTelemetry\": true, \"canAccessPresalesData\": true, \"canAccessAllHostCustomers\": true, \"canAccessAllServiceAccounts\": true}' where user_role_id in (select user_role_id from user_role_role where user_id in (select user_id from users where email = 'muralit@advmicrogrid.com'))";
-		String user_role_permission;
-		String request_body;
+	String original_user_role_permission = "update user_role set permissions = '{\"canDispatch\": true, \"hostCustomerIds\": [], \"serviceAccountIds\": [], \"canAdministerUsers\": true, \"canUpdateTelemetry\": true, \"canAccessPresalesData\": true, \"canAccessAllHostCustomers\": true, \"canAccessAllServiceAccounts\": true}' where user_role_id in (select user_role_id from user_role_role where user_id in (select user_id from users where email = 'muralit@advmicrogrid.com'))";
+	String user_role_permission;
+	String request_body;
 
-		String environment;
-		
+	String environment;		
 
 		private void clearCache() {
 
@@ -875,7 +898,7 @@ public class DataSecurityTester extends TestUtil {
 
 			// Get hostCustomer_id from service_account_name
 			sqlQuery = "select service_account_id FROM service_account where service_account_name = '"
-					+ prop.getProperty("ServiceAccountName") + "'";
+					+ getServiceAccountName() + "'";
 			serviceAccountId = executeSQLRead(sqlQuery);
 
 			// Get gatewayId from service_account_name
@@ -966,7 +989,7 @@ public class DataSecurityTester extends TestUtil {
 
 			// Get service_account_id from service_account_name
 			sqlQuery = "select distinct p.portfolio_id from analysis a join portfolio p on p.analysis_id = a.analysis_id join optimization o on o.portfolio_id = p.portfolio_id join bill b on  b.optimization_id = o.optimization_id join service_account sa on sa.service_account_id = b.service_account_id where service_account_name = '"
-					+ prop.getProperty("ServiceAccountName") + "' order by p.portfolio_id desc limit 1";
+					+ getServiceAccountName() + "' order by p.portfolio_id desc limit 1";
 			portfolioId = executeSQLRead(sqlQuery);
 
 			// Update permissions set canAccessAllServiceAccounts = false
@@ -1017,7 +1040,7 @@ public class DataSecurityTester extends TestUtil {
 
 			// Get service_account_id for 20Pacifica
 			sqlQuery = "select service_account_id FROM service_account where service_account_name = '"
-					+ prop.getProperty("ServiceAccountName") + "'";
+					+ getServiceAccountName() + "'";
 			serviceAccountId = executeSQLRead(sqlQuery);
 
 			// Update permissions set canAccessAllServiceAccounts = false
