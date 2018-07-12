@@ -6,7 +6,7 @@ pipeline {
             steps {
                 sh 'aws elasticbeanstalk update-environment --application-name armada --environment-name develop-web --version-label web-develop-${BUILD_TAG}'
                 sh 'aws elasticbeanstalk update-environment --application-name armada --environment-name develop-worker --version-label worker-develop-${BUILD_TAG}'
-                sh './run-build-acceptance-tests'
+                sh 'mvn pom.xml'
             }
             post {
     				success {

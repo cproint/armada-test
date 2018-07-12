@@ -20,6 +20,7 @@ import org.openqa.selenium.support.events.WebDriverEventListener;
 
 import com.amsarmada.qa.automation.base.TestBase;
 import com.aventstack.extentreports.ExtentTest;
+
 // WebEventListner shows error with Selenium 3.10.0 and above
 public class WebEventListner extends TestBase implements WebDriverEventListener {
 	public void beforeNavigateTo(String url, WebDriver driver) {
