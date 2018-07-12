@@ -17,7 +17,10 @@ import com.amsarmada.qa.automation.base.TestBase;
 import com.amsarmada.qa.automation.hcp.pages.HomePage;
 import com.amsarmada.qa.automation.hcp.pages.LoginPage;
 import com.amsarmada.qa.automation.hcp.pages.RealTimeBatteryChargePage;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class RealTimeBatteryChargePageTest extends TestBase{
 	
 	LoginPage loginPage;

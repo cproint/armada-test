@@ -7,7 +7,10 @@ import com.amsarmada.qa.automation.base.TestBase;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class GatewaysEndpoints extends TestUtil{
 
 		@Test(priority = 1, enabled = true)

@@ -5,7 +5,10 @@ import org.testng.annotations.Test;
 
 import com.amsarmada.qa.automation.util.TestUtil;
 import static org.hamcrest.Matchers.*;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class LocationalMarginalPricesEndpoints extends TestUtil{
 
 		@Test(priority = 1, enabled = true)

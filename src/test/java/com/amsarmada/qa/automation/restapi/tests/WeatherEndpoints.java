@@ -6,7 +6,10 @@ import static org.hamcrest.Matchers.*;
 import org.testng.annotations.Test;
 
 import com.amsarmada.qa.automation.util.TestUtil;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class WeatherEndpoints extends TestUtil{
 		@Test(priority = 1, enabled = true) // groups = { "sanity", "regression" }
 		public void testDailyWeatherEndpointByServiceAccountId() {			

@@ -5,7 +5,10 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
 import com.amsarmada.qa.automation.base.TestBase;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class AllSitesPage extends TestBase {
 	
 	@FindBy(css = "a[href$='map']")

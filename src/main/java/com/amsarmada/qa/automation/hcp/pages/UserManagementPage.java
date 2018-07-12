@@ -9,7 +9,10 @@ import org.openqa.selenium.support.PageFactory;
 
 import com.amsarmada.qa.automation.base.TestBase;
 import com.amsarmada.qa.automation.util.TestUtil;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class UserManagementPage extends TestBase {
 	
 	@FindBy(css = "h3.mb0")

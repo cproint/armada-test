@@ -11,7 +11,10 @@ import com.amsarmada.qa.automation.util.TestUtil;
 
 import java.util.Map;
 
-
+/**
+ * @author mtulugu
+ *
+ */
 public class SolarIntervalsEndpoints extends TestUtil{
 	Map<String, String> latitudeAndLongitude = getLatitudeAndLongitudeForServiceAccount();
 

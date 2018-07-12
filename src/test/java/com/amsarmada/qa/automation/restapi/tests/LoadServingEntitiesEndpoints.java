@@ -7,7 +7,10 @@ import static org.hamcrest.Matchers.*;
 import static org.testng.Assert.assertTrue;
 
 import java.util.Map;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class LoadServingEntitiesEndpoints extends TestUtil{
 	Map<String, String> loadServingEntities = getLoadServingEntityDetails();
 

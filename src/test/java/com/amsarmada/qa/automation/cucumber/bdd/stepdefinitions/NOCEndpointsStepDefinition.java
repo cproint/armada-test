@@ -5,7 +5,10 @@ import com.amsarmada.qa.automation.util.TestUtil;
 import cucumber.api.java.en.And;
 import cucumber.api.java.en.Then;
 import cucumber.api.java.en.When;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class NOCEndpointsStepDefinition extends TestUtil {
 	
 	@When("^execute endpoint /users$")

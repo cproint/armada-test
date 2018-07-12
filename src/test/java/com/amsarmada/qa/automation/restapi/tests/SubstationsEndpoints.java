@@ -5,7 +5,10 @@ import static org.hamcrest.Matchers.*;
 
 import com.amsarmada.qa.automation.util.SubstationDetails;
 import com.amsarmada.qa.automation.util.TestUtil;
-
+/**
+ * @author mtulugu
+ *
+ */
 
 public class SubstationsEndpoints extends TestUtil{
 	

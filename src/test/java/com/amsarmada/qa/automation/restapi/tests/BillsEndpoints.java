@@ -10,7 +10,10 @@ import io.restassured.specification.ResponseSpecification;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class BillsEndpoints extends TestUtil{
 
 		@Test(priority = 1, enabled = true)

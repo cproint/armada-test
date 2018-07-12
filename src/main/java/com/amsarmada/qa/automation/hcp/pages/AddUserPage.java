@@ -7,7 +7,10 @@ import org.openqa.selenium.support.PageFactory;
 
 import com.amsarmada.qa.automation.base.TestBase;
 import com.amsarmada.qa.automation.util.TestUtil;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class AddUserPage extends TestBase {
 	
 // Watch Video 4 (Time 27:10) https://www.youtube.com/watch?v=H2-3w-GQZ3g for creating users in User Management Page

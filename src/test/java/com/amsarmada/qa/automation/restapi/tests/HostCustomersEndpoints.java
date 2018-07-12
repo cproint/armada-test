@@ -7,7 +7,10 @@ import com.amsarmada.qa.automation.util.TestUtil;
 import static org.hamcrest.Matchers.*;
 
 import java.util.Map;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class HostCustomersEndpoints extends TestUtil{
 	Map<String, String> hostCustomer = getHostCustomerDetails();
 

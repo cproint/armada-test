@@ -14,7 +14,10 @@ import com.amsarmada.qa.automation.base.TestBase;
 import com.amsarmada.qa.automation.hcp.pages.EnergySupplyPage;
 import com.amsarmada.qa.automation.hcp.pages.HomePage;
 import com.amsarmada.qa.automation.hcp.pages.LoginPage;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class EnergySupplyPageTest extends TestBase{
 	
 	LoginPage loginPage;

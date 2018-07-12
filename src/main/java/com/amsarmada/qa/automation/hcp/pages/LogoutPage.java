@@ -7,7 +7,10 @@ import org.openqa.selenium.support.PageFactory;
 
 import com.amsarmada.qa.automation.base.TestBase;
 import com.amsarmada.qa.automation.util.TestUtil;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class LogoutPage extends TestBase{
 	
 	@FindBy(css = ".login.p4.theme--light>form")

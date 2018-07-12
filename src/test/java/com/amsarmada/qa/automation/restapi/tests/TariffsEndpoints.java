@@ -8,7 +8,10 @@ import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
 import com.amsarmada.qa.automation.util.TestUtil;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class TariffsEndpoints extends TestUtil{
 
 		@Test(priority = 1, enabled = true)

@@ -17,7 +17,10 @@ import com.amsarmada.qa.automation.hcp.pages.HomePage;
 import com.amsarmada.qa.automation.hcp.pages.LoginPage;
 import com.amsarmada.qa.automation.hcp.pages.ProfilePage;
 import com.amsarmada.qa.automation.hcp.pages.UserManagementPage;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class AddUserPageTest extends TestBase{
 	
 	LoginPage loginPage;

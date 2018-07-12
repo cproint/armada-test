@@ -6,7 +6,10 @@ import static org.hamcrest.Matchers.hasItem;
 import org.testng.annotations.Test;
 
 import com.amsarmada.qa.automation.util.TestUtil;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class AggregationResourceEndpoints extends TestUtil{
 
 		@Test(priority = 1, enabled = true)

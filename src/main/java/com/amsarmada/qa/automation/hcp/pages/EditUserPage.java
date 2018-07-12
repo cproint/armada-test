@@ -12,7 +12,10 @@ import com.amsarmada.qa.automation.base.TestBase;
 import com.amsarmada.qa.automation.hcp.pages.LogoutPage;
 import com.amsarmada.qa.automation.util.DataFromRestAPI;
 import com.amsarmada.qa.automation.util.TestUtil;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class EditUserPage extends TestBase{
 	
 	String randomString;

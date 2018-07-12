@@ -9,7 +9,10 @@ import com.cucumber.listener.Reporter;
 
 import cucumber.api.CucumberOptions;
 import cucumber.api.junit.Cucumber;
-
+/**
+ * @author mtulugu
+ *
+ */
 @RunWith(Cucumber.class)
 @CucumberOptions(features = {"src/test/java/com/amsarmada/qa/automation/cucumber/bdd/features/"}, //specify Features folder where all feature files exist
 				glue={"com.amsarmada.qa.automation.cucumber.bdd.stepdefinitions"}, //specify package name where where all StepDefinition files exist

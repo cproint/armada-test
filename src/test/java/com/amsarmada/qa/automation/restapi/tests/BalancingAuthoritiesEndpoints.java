@@ -5,7 +5,10 @@ import static org.testng.Assert.assertTrue;
 import org.testng.annotations.Test;
 
 import com.amsarmada.qa.automation.util.TestUtil;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class BalancingAuthoritiesEndpoints extends TestUtil{
 
 		@Test(priority = 1, enabled = true)

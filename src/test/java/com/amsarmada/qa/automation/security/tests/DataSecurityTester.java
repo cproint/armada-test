@@ -9,12 +9,10 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 
 import java.util.Calendar;
-import java.util.Properties;
 
 import org.apache.log4j.Logger;
 import org.joda.time.DateTime;
@@ -31,43 +29,27 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-
-import io.restassured.response.Response;
-
+/**
+ * @author mtulugu
+ *
+ *This Tester basically verifies Access Control Features 
+ *For example, normal user (murali tulugu) has been denied 
+ *access to a service account (eg: 144). then try to access an endpoint
+ *accessing serviceaccountId = 144
+ *
+ *Note that some of these TCs needs little mofification as endpoints might change or due to SQL queries
+ *
+ */
 public class DataSecurityTester extends TestUtil {
 
 
-		Statement stmt;
 		String serviceAccountId;
-		String utilityServiceAccountNumber;
-		String totalRowsInServiceAccount;
-		String endDate;
-		String startDate;
-		String cityName;
-		String stateName;
 		String gatewayId;
-		String totalgatewayIds;
-		String hostCustomerId;
-		String organizationId;
-		String organizationName;
-		String balancingAuthorityId;
-		String analysisId;
-		String balancingAuthorityAbbreviation;
-		String hostCustomerRunId;
 		String portfolioId;
-		String lseId;
-		String lseCode;
-		String lseName;
-		String calendarId;
-		String masterTariffId;
-		String tariffId;
-		String ppaId;
-		String userId;
 
 		SimpleDateFormat simpleDateFormat;
 		Calendar calendar;
 		Connection dbConnection;
-		Properties prop;
 		ResultSet rs;
 
 		String sqlQuery;
@@ -107,7 +89,6 @@ public class DataSecurityTester extends TestUtil {
 				//Wait for cache to be removed
 				Thread.sleep(5000);
 			} catch (InterruptedException e) {
-				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
 
@@ -159,8 +140,8 @@ public class DataSecurityTester extends TestUtil {
 			"\n}";
 			
 			
-			given().contentType("application/json").body(request_body).when().header("Authorization", headerValueAdmin)
-					.put(baseURI + "users").then().assertThat().statusCode(204);
+			givenContentTypeAndHeader().body(request_body).when()
+					.put(baseURI + "/users").then().assertThat().statusCode(204);
 
 
 		}
@@ -249,40 +230,38 @@ public class DataSecurityTester extends TestUtil {
 		public void testAuthenticationWithInvalidToken() {
 
 			response = given().contentType("application/json").param("onlyOperational", "true").when()
-					.header("Authorization", "invalidToken").get(baseURI + "serviceAccounts");
+					.header("Authorization", "invalidToken").get(baseURI + "/serviceAccounts");
 
 			assertTrue(response.asString().contains("Credentials are required to access this resource."));
 
 		}
 
-		/*
-		 * @Test(priority = 2, enabled = false, groups = { "security" }) public void
-		 * testAuthenticationWithExpiredToken() {
-		 * 
-		 * expiredToken = executeSQLRead(
-		 * "select token from user_auth_token order by created_on asc limit 1");
-		 * 
-		 * response =
-		 * given().contentType("application/json").param("onlyOperational",
-		 * "true").when() .header("Authorization", expiredToken).get(baseURI +
-		 * "serviceAccounts");
-		 * 
-		 * assertTrue(response.asString().contains(
-		 * "Credentials are required to access this resource."));
-		 * 
-		 * }
-		 */
+		
+		  @Test(priority = 2, enabled = false, groups = { "security" }) public void
+		  testAuthenticationWithExpiredToken() {
+		  
+			  expiredToken = executeSQLRead(
+			  "select token from user_auth_token order by created_on asc limit 1");
+			  
+			  response = given().contentType("application/json").param("onlyOperational",
+					  "true").when() .header("Authorization", expiredToken).get(baseURI +"/serviceAccounts");
+			  
+			  assertTrue(response.asString().contains(
+			  "Credentials are required to access this resource."));
+			  
+		  }
+		 
 		@Test(priority = 3, enabled = false, groups = { "security" })
 		public void testAuthenticationWithValidToken() {
 
 			// Update permissions to reset to original settings
 			executeSQLUpdate(original_user_role_permission);
-			response = given().contentType("application/json").param("onlyOperational", "true").when()
-					.header("Authorization", headerValue).get(baseURI + "serviceAccounts");
+			response = givenContentTypeAndHeader().param("onlyOperational", "true").when()
+					.get(baseURI + "/serviceAccounts");
 
 			jsonArray = new JSONArray(response.asString());
 			assertTrue(jsonArray.length() >= 3);
-			assertTrue(response.asString().contains("20Pacifica"));
+			assertTrue(response.asString().contains(getServiceAccountName()));
 		}
 
 		@Test(priority = 4, enabled = false, groups = { "security" })
@@ -335,13 +314,11 @@ public class DataSecurityTester extends TestUtil {
 			
 			
 			try{
-				response = given().contentType("application/json").when().header("Authorization", headerValue)
-						.get(baseURI + "serviceAccounts");
+				response = givenContentTypeAndHeader().when()
+						.get(baseURI + "/serviceAccounts");
 		
 				jsonArray = new JSONArray(response.asString());
-				
-				System.out.println(response.asString());
-				
+								
 				assertTrue(jsonArray.length() == 0);
 			}catch(Exception e){
 				e.printStackTrace();
@@ -401,8 +378,8 @@ public class DataSecurityTester extends TestUtil {
 			
 			try{
 			
-				response = given().contentType("application/json").when().header("Authorization", headerValue)
-						.get(baseURI + "serviceAccounts");
+				response = givenContentTypeAndHeader().when()
+						.get(baseURI + "/serviceAccounts");
 		
 				jsonArray = new JSONArray(response.asString());
 				assertTrue(jsonArray.length() == 1);
@@ -421,7 +398,8 @@ public class DataSecurityTester extends TestUtil {
 		@Test(priority = 6, enabled = false, groups = { "security" })
 		public void testAuthorizationbyGrantingAccessToTwoServiceAccounts() throws ParseException {
 
-
+			// TODO: Service Account Ids are hardcoded and may vary from dev to qa to prod. So, get Ids 
+			//based on environment. Same thing is applicable for hostCustomerIds
 			request_body =  "{\n" +
 					  
 		  "\"name\":"+ "\"Murali Tulugu\""+"," +
@@ -467,8 +445,8 @@ public class DataSecurityTester extends TestUtil {
 			setNewPermission(request_body);
 			
 			try{
-				response = given().contentType("application/json").when().header("Authorization", headerValue)
-						.get(baseURI + "serviceAccounts");
+				response = givenContentTypeAndHeader().when()
+						.get(baseURI + "/serviceAccounts");
 		
 				jsonArray = new JSONArray(response.asString());
 				assertTrue(jsonArray.length() == 2);
@@ -484,6 +462,8 @@ public class DataSecurityTester extends TestUtil {
 		@Test(priority = 7, enabled = false, groups = { "security" })
 		public void testAuthenticationByGrantingAccessToAllServiceAccounts() throws ParseException {
 
+			// TODO: Service Account Ids are hardcoded and may vary from dev to qa to prod. So, get Ids 
+			//based on environment. Same thing is applicable for hostCustomerIds
 
 
 			request_body =  "{\n" +
@@ -531,8 +511,8 @@ public class DataSecurityTester extends TestUtil {
 			setNewPermission(request_body);
 			
 			try{
-				response = given().contentType("application/json").when().header("Authorization", headerValue)
-						.get(baseURI + "serviceAccounts");
+				response = givenContentTypeAndHeader().when()
+						.get(baseURI + "/serviceAccounts");
 		
 				jsonArray = new JSONArray(response.asString());
 				assertTrue(jsonArray.length() >= 200);
@@ -546,6 +526,9 @@ public class DataSecurityTester extends TestUtil {
 
 		@Test(priority = 8, enabled = false, groups = { "security" })
 		public void testAuthorizationbyDenyingAccessToAllHostCustomers() throws ParseException {
+
+			// TODO: Service Account Ids are hardcoded and may vary from dev to qa to prod. So, get Ids 
+			//based on environment. Same thing is applicable for hostCustomerIds
 
 			String request_body =  "{\n" +
 					  
@@ -592,13 +575,10 @@ public class DataSecurityTester extends TestUtil {
 			setNewPermission(request_body);
 
 			try{
-				response = given().contentType("application/json").when().header("Authorization", headerValue)
-						.get(baseURI + "hostCustomers");
+				response = givenContentTypeAndHeader().when()
+						.get(baseURI + "/hostCustomers");
 		
-				jsonArray = new JSONArray(response.asString());
-				
-				System.out.println(response.asString());
-				
+				jsonArray = new JSONArray(response.asString());				
 		
 				assertTrue(jsonArray.length() == 0);
 			}catch(Exception e){
@@ -611,6 +591,8 @@ public class DataSecurityTester extends TestUtil {
 
 		@Test(priority = 9, enabled = false, groups = { "security" })
 		public void testAuthorizationbyGrantingAccessToOneHostCustomer() throws ParseException {
+			// TODO: Service Account Ids are hardcoded and may vary from dev to qa to prod. So, get Ids 
+			//based on environment. Same thing is applicable for hostCustomerIds
 
 			String request_body =  "{\n" +
 					  
@@ -657,8 +639,8 @@ public class DataSecurityTester extends TestUtil {
 			setNewPermission(request_body);
 
 			try{
-				response = given().contentType("application/json").when().header("Authorization", headerValue)
-						.get(baseURI + "hostCustomers");
+				response = givenContentTypeAndHeader().when()
+						.get(baseURI + "/hostCustomers");
 		
 				jsonArray = new JSONArray(response.asString());
 							
@@ -676,6 +658,8 @@ public class DataSecurityTester extends TestUtil {
 
 		@Test(priority = 10, enabled = false, groups = { "security" })
 		public void testAuthorizationbyGrantingAccessToTwoHostCustomers() throws ParseException {
+			// TODO: Service Account Ids are hardcoded and may vary from dev to qa to prod. So, get Ids 
+			//based on environment. Same thing is applicable for hostCustomerIds
 
 			String request_body =  "{\n" +
 					  
@@ -722,8 +706,8 @@ public class DataSecurityTester extends TestUtil {
 			setNewPermission(request_body);
 
 			try{
-				response = given().contentType("application/json").when().header("Authorization", headerValue)
-						.get(baseURI + "hostCustomers");
+				response = givenContentTypeAndHeader().when()
+						.get(baseURI + "/hostCustomers");
 		
 				jsonArray = new JSONArray(response.asString());
 				
@@ -744,6 +728,8 @@ public class DataSecurityTester extends TestUtil {
 
 		@Test(priority = 11, enabled = false, groups = { "security" })
 		public void testAuthenticationByGrantingAccessToAllHostCustomers() throws ParseException {
+			// TODO: Service Account Ids are hardcoded and may vary from dev to qa to prod. So, get Ids 
+			//based on environment. Same thing is applicable for hostCustomerIds
 
 			String request_body =  "{\n" +
 					  
@@ -790,8 +776,8 @@ public class DataSecurityTester extends TestUtil {
 			setNewPermission(request_body);
 
 			try{
-				response = given().contentType("application/json").when().header("Authorization", headerValue)
-						.get(baseURI + "hostCustomers");
+				response = givenContentTypeAndHeader().when()
+						.get(baseURI + "/hostCustomers");
 		
 				jsonArray = new JSONArray(response.asString());
 				
@@ -812,13 +798,10 @@ public class DataSecurityTester extends TestUtil {
 		public void testAuthorizationbyDenyingAccessToUpdatingTelemetry() throws ParseException {
 
 			// Get serviceAccountId from service_account_name
-			sqlQuery = "select service_account_id FROM service_account where service_account_name = '"
-					+ prop.getProperty("ServiceAccountName") + "'";
-			serviceAccountId = executeSQLRead(sqlQuery);
+			serviceAccountId = getServiceAccountId();
 
-			// Get gatewayId from service_account_name
-			sqlQuery = "select gateway_id FROM gateway where service_account_id = " + serviceAccountId;
-			gatewayId = executeSQLRead(sqlQuery);
+			// Get gatewayId from service_account_Id
+			gatewayId = getGatewayIdForServiceAccountId();
 
 
 
@@ -868,19 +851,17 @@ public class DataSecurityTester extends TestUtil {
 			
 			
 			// Get Latest Telemetry
-			response = given().contentType("application/json").param("startTime", startDate).when()
-					.header("Authorization", headerValue).get(baseURI + "telemetries/" + gatewayId + "/latest");
+			response = givenContentTypeAndHeader().param("startTime", startDate).when()
+					.get(baseURI + "/telemetries/" + gatewayId + "/latest");
 
 			// Pass the output from above as input to below endpoint
 			request_body = response.asString();
 			
 			try{
 
-				response = given().contentType("application/json").body(request_body).when().header("Authorization", headerValue)
-						.post(baseURI + "telemetries/" + gatewayId);
-		
-				System.out.println(response.asString());
-				
+				response = givenContentTypeAndHeader().body(request_body).when()
+						.post(baseURI + "/telemetries/" + gatewayId);
+					
 				assertTrue(response.asString().contains("Unauthorized"));
 			}catch (Exception e){
 				e.printStackTrace();
@@ -902,8 +883,8 @@ public class DataSecurityTester extends TestUtil {
 			gatewayId = executeSQLRead(sqlQuery);
 
 			// Get Latest Telemetry
-			response = given().contentType("application/json").param("startTime", startDate).when()
-					.header("Authorization", headerValue).get(baseURI + "telemetries/" + serviceAccountId + "/latest");
+			response = givenContentTypeAndHeader().param("startTime", startDate).when()
+					.get(baseURI + "/telemetries/" + serviceAccountId + "/latest");
 
 			// Pass the output from above as input to below endpoint by slightly
 			// changing the measurement time
@@ -916,8 +897,8 @@ public class DataSecurityTester extends TestUtil {
 			objectNode.put("measurementTime", newMeasurementTime);
 			request_body = objectMapper.writeValueAsString(objectNode);
 
-			given().contentType("application/json").body(request_body).when().header("Authorization", headerValue)
-					.post(baseURI + "telemetries/" + gatewayId).then().assertThat().statusCode(201);
+			givenContentTypeAndHeader().body(request_body).when()
+					.post(baseURI + "/telemetries/" + gatewayId).then().assertThat().statusCode(201);
 
 			// Update permissions to reset to original settings
 			executeSQLUpdate(original_user_role_permission);
@@ -931,8 +912,8 @@ public class DataSecurityTester extends TestUtil {
 			// Update permissions set canAccessAllServiceAccounts = false
 			sqlQuery = "update user_role set permissions = '{\"canDispatch\": true, \"hostCustomerIds\": [], \"serviceAccountIds\": [], \"canAdministerUsers\": true, \"canUpdateTelemetry\": true, \"canAccessPresalesData\": true, \"canAccessAllHostCustomers\": true, \"canAccessAllServiceAccounts\": true}' where user_role_id in (select user_role_id from user_role_role where user_id in (select user_id from users where email = 'muralit@advmicrogrid.com'))";
 			executeSQLUpdate(sqlQuery);
-			response = given().contentType("application/json").when().header("Authorization", headerValue)
-					.get(baseURI + "analyses");
+			response = givenContentTypeAndHeader().when()
+					.get(baseURI + "/analyses");
 
 			jsonArray = new JSONArray(response.asString());
 
@@ -949,13 +930,13 @@ public class DataSecurityTester extends TestUtil {
 
 			// Get service_account_id from service_account_name
 			sqlQuery = "select distinct p.portfolio_id from analysis a join portfolio p on p.analysis_id = a.analysis_id join optimization o on o.portfolio_id = p.portfolio_id join bill b on  b.optimization_id = o.optimization_id join service_account sa on sa.service_account_id = b.service_account_id where service_account_name = '"
-					+ prop.getProperty("ServiceAccountName") + "' order by p.portfolio_id desc limit 1";
+					+ getServiceAccountName() + "' order by p.portfolio_id desc limit 1";
 			portfolioId = executeSQLRead(sqlQuery);
 
 			// Update permissions set canAccessAllServiceAccounts = false
 			executeSQLUpdate(original_user_role_permission);
-			response = given().contentType("application/json").when().header("Authorization", headerValue)
-					.get(baseURI + "portfolios/" + portfolioId);
+			response = givenContentTypeAndHeader().when()
+					.get(baseURI + "/portfolios/" + portfolioId);
 
 			jsonObject = new JSONObject(response.asString());
 			assertTrue(jsonObject.length() > 0);
@@ -969,8 +950,8 @@ public class DataSecurityTester extends TestUtil {
 			// Update permissions set canAccessPresalesData = false
 			sqlQuery = "update user_role set permissions = '{\"canDispatch\": true, \"hostCustomerIds\": [], \"serviceAccountIds\": [], \"canAdministerUsers\": true, \"canUpdateTelemetry\": true, \"canAccessPresalesData\": false, \"canAccessAllHostCustomers\": true, \"canAccessAllServiceAccounts\": true}' where user_role_id in (select user_role_id from user_role_role where user_id in (select user_id from users where email = 'muralit@advmicrogrid.com'))";
 			executeSQLUpdate(sqlQuery);
-			response = given().contentType("application/json").when().header("Authorization", headerValue)
-					.get(baseURI + "analyses");
+			response = givenContentTypeAndHeader().when()
+					.get(baseURI + "/analyses");
 
 			// Update permissions to reset to original settings
 			executeSQLUpdate(original_user_role_permission);
@@ -991,8 +972,8 @@ public class DataSecurityTester extends TestUtil {
 			// Update permissions set canAccessAllServiceAccounts = false
 			sqlQuery = "update user_role set permissions = '{\"canDispatch\": true, \"hostCustomerIds\": [], \"serviceAccountIds\": [], \"canAdministerUsers\": true, \"canUpdateTelemetry\": true, \"canAccessPresalesData\": false, \"canAccessAllHostCustomers\": true, \"canAccessAllServiceAccounts\": true}' where user_role_id in (select user_role_id from user_role_role where user_id in (select user_id from users where email = 'muralit@advmicrogrid.com'))";
 			executeSQLUpdate(sqlQuery);
-			response = given().contentType("application/json").when().header("Authorization", headerValue)
-					.get(baseURI + "portfolios/" + portfolioId);
+			response = givenContentTypeAndHeader().when()
+					.get(baseURI + "/portfolios/" + portfolioId);
 
 			// Update permissions to reset to original settings
 			executeSQLUpdate(original_user_role_permission);
@@ -1008,7 +989,7 @@ public class DataSecurityTester extends TestUtil {
 			sqlQuery = "update user_role set permissions = '{\"canDispatch\": true, \"hostCustomerIds\": [], \"serviceAccountIds\": [], \"canAdministerUsers\": false, \"canUpdateTelemetry\": true, \"canAccessPresalesData\": true, \"canAccessAllHostCustomers\": true, \"canAccessAllServiceAccounts\": true}' where user_role_id in (select user_role_id from user_role_role where user_id in (select user_id from users where email = 'muralit@advmicrogrid.com'))";
 			executeSQLUpdate(sqlQuery);
 
-			given().contentType("application/json").when().header("Authorization", headerValue).get(baseURI + "users")
+			givenContentTypeAndHeader().when().get(baseURI + "/users")
 					.then().assertThat().statusCode(401);
 
 			// Update permissions to reset to original settings
@@ -1023,8 +1004,8 @@ public class DataSecurityTester extends TestUtil {
 			// Update permissions set canAccessAllServiceAccounts = true
 			sqlQuery = "update user_role set permissions = '{\"canDispatch\": true, \"hostCustomerIds\": [], \"serviceAccountIds\": [], \"canAdministerUsers\": true, \"canUpdateTelemetry\": true, \"canAccessPresalesData\": true, \"canAccessAllHostCustomers\": true, \"canAccessAllServiceAccounts\": true}' where user_role_id in (select user_role_id from user_role_role where user_id in (select user_id from users where email = 'muralit@advmicrogrid.com'))";
 			executeSQLUpdate(sqlQuery);
-			given().contentType("application/json").param("power", "500").when().header("Authorization", headerValue)
-					.post(baseURI + "forceddispatch/" + serviceAccountId + "/start").then().assertThat().statusCode(204);
+			givenContentTypeAndHeader().param("power", "500").when()
+					.post(baseURI + "/forceddispatch/" + serviceAccountId + "/start").then().assertThat().statusCode(204);
 
 			// Update permissions to reset to original settings
 			executeSQLUpdate(original_user_role_permission);
@@ -1042,8 +1023,8 @@ public class DataSecurityTester extends TestUtil {
 			// Update permissions set canAccessAllServiceAccounts = false
 			sqlQuery = "update user_role set permissions = '{\"canDispatch\": false, \"hostCustomerIds\": [], \"serviceAccountIds\": [], \"canAdministerUsers\": true, \"canUpdateTelemetry\": true, \"canAccessPresalesData\": true, \"canAccessAllHostCustomers\": true, \"canAccessAllServiceAccounts\": true}' where user_role_id in (select user_role_id from user_role_role where user_id in (select user_id from users where email = 'muralit@advmicrogrid.com'))";
 			executeSQLUpdate(sqlQuery);
-			given().contentType("application/json").param("power", "500").when().header("Authorization", headerValue)
-					.post(baseURI + "forceddispatch/" + serviceAccountId + "/start").then().assertThat().statusCode(401);
+			givenContentTypeAndHeader().param("power", "500").when()
+					.post(baseURI + "/forceddispatch/" + serviceAccountId + "/start").then().assertThat().statusCode(401);
 
 			// Update permissions to reset to original settings
 			executeSQLUpdate(original_user_role_permission);
@@ -1053,8 +1034,6 @@ public class DataSecurityTester extends TestUtil {
 		@AfterClass(alwaysRun = true)
 		public void tearDown() throws IOException {
 			// write clean up code
-			// Update permissions to reset to original settings
-			//setOriginalPermission();
 		}
 
 	}

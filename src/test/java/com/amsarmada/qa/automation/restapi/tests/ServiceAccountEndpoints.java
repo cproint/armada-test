@@ -7,7 +7,10 @@ import org.testng.annotations.Test;
 import com.amsarmada.qa.automation.util.TestUtil;
 
 import io.restassured.response.Response;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class ServiceAccountEndpoints extends TestUtil{
 		
 	Response response;

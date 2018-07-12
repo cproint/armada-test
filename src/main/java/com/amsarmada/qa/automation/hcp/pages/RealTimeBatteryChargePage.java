@@ -20,7 +20,10 @@ import org.openqa.selenium.support.PageFactory;
 import com.amsarmada.qa.automation.base.TestBase;
 import com.amsarmada.qa.automation.util.DataFromRestAPI;
 import com.amsarmada.qa.automation.util.TestUtil;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class RealTimeBatteryChargePage extends TestBase {
 	
 	// To MouseOver: Use Selenium's Actions class. 

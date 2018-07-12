@@ -14,7 +14,10 @@ import cucumber.api.testng.AbstractTestNGCucumberTests;
 
 import com.amsarmada.qa.automation.base.TestBase;
 import com.amsarmada.qa.automation.util.TestUtil;
-
+/**
+ * @author mtulugu
+ *
+ */
 @CucumberOptions(features = {"src/test/java/com/amsarmada/qa/automation/cucumber/bdd/features/"},		//specify Features folder where all feature files exist
 				glue={"com.amsarmada.qa.automation.cucumber.bdd.stepdefinitions"},	//specify package name where where all StepDefinition files exist
 				// plugin = {"pretty:STDOUT","html:test-output", "json:json_output/cucumber.json", "junit:junit_xml/cucumber.xml",

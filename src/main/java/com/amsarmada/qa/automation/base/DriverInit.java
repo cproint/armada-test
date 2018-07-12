@@ -7,7 +7,10 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class DriverInit {
 
 	protected static final Logger logger = Logger.getLogger(DriverInit.class.getName());

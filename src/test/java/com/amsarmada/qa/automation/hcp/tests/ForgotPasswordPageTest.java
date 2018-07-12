@@ -15,7 +15,10 @@ import org.testng.annotations.Test;
 import com.amsarmada.qa.automation.base.TestBase;
 import com.amsarmada.qa.automation.hcp.pages.ForgotPasswordPage;
 import com.amsarmada.qa.automation.hcp.pages.LoginPage;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class ForgotPasswordPageTest extends TestBase{
 
 	LoginPage loginPage;

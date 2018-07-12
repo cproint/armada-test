@@ -6,7 +6,10 @@ import org.openqa.selenium.support.PageFactory;
 
 import com.amsarmada.qa.automation.base.TestBase;
 import com.amsarmada.qa.automation.util.TestUtil;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class PortfolioTablePage extends TestBase {
 
 	@FindBy(css = "div:nth-of-type(2) > div > div> div> div:nth-of-type(2)> span:nth-of-type(1)")

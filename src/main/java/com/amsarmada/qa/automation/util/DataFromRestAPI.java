@@ -27,7 +27,10 @@ import org.testng.annotations.Test;
 
 import io.restassured.RestAssured;
 import io.restassured.parsing.Parser;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class DataFromRestAPI extends TestUtil {
 
 	protected static final Logger logger = Logger.getLogger(DataFromRestAPI.class.getName());

@@ -20,7 +20,10 @@ import com.amsarmada.qa.automation.util.WebEventListner;
 import com.relevantcodes.extentreports.ExtentReports;
 import com.relevantcodes.extentreports.ExtentTest;
 import com.relevantcodes.extentreports.LogStatus;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class TestBase extends DriverInit {
 	
 	protected static final Logger logger = Logger.getLogger(TestBase.class.getName());

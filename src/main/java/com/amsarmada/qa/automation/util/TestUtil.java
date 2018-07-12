@@ -50,7 +50,10 @@ import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 import io.restassured.specification.ResponseSpecification;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class TestUtil extends TestBase {
 	
     public static String endDate;
@@ -272,6 +275,10 @@ public class TestUtil extends TestBase {
 	  
 	    public static String getBaseURI() {
 	        return baseURI;
+	    }
+	    
+	    public static String getServiceAccountName() {
+	        return serviceAccountName;
 	    }
 	    
 		public ResponseSpecification checkAPIStatusCodeAndContentType() {

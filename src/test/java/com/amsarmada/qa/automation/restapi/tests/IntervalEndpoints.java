@@ -7,7 +7,10 @@ import com.amsarmada.qa.automation.util.TestUtil;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 import static org.testng.Assert.assertTrue;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class IntervalEndpoints extends TestUtil{
 
 		@Test(priority = 1, enabled = true)

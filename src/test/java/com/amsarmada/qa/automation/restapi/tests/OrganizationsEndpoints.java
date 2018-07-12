@@ -6,7 +6,10 @@ import com.amsarmada.qa.automation.util.TestUtil;
 import static org.hamcrest.Matchers.*;
 
 import java.util.Map;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class OrganizationsEndpoints extends TestUtil{
 	Map<String, String> organizationDetails = getOrganizationDetails();
 

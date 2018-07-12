@@ -5,7 +5,10 @@ import static io.restassured.RestAssured.given;
 import org.testng.annotations.Test;
 
 import com.amsarmada.qa.automation.util.TestUtil;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class GatewayStatisticsEndpoints extends TestUtil{
 
 		@Test(priority = 1, enabled = true)

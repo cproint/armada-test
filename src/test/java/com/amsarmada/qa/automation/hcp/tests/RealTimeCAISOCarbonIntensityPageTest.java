@@ -19,7 +19,10 @@ import com.amsarmada.qa.automation.base.TestBase;
 import com.amsarmada.qa.automation.hcp.pages.HomePage;
 import com.amsarmada.qa.automation.hcp.pages.LoginPage;
 import com.amsarmada.qa.automation.hcp.pages.RealTimeCAISOCarbonIntensityPage;
-
+/**
+ * @author mtulugu
+ *
+ */
 public class RealTimeCAISOCarbonIntensityPageTest extends TestBase{
 	
 	LoginPage loginPage;
